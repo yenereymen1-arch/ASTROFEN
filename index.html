@@ -166,6 +166,51 @@
             border-top: 1px solid rgba(255,255,255,0.1);
             padding-top: 15px;
         }
+        /* SAĞ ALTTA YÜZEN KULLANIM KILAVUZU BUTONU */
+        .yuzen-kilavuz-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 1000;
+            background: linear-gradient(90deg, #00f0ff, #7928ca);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 240, 255, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .yuzen-kilavuz-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 240, 255, 0.65);
+        }
+        /* AÇILIR KULLANIM KILAVUZU PENCERESİ */
+        .kilavuz-modal-arka {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 7, 15, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .kilavuz-modal-kutu {
+            background: #161b2e;
+            border: 1px solid rgba(0, 240, 255, 0.45);
+            border-radius: 16px;
+            max-width: 650px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 24px;
+            text-align: left;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+        }
         @media (max-width: 650px) {
             .kart-grid-60 {
                 grid-template-columns: repeat(6, 1fr);
@@ -173,6 +218,12 @@
             .oyun-karti {
                 height: 45px;
                 font-size: 17px;
+            }
+            .yuzen-kilavuz-btn {
+                right: 12px;
+                bottom: 12px;
+                padding: 10px 15px;
+                font-size: 13px;
             }
         }
     </style>
@@ -184,7 +235,7 @@
         <h1>ASTROFEN 🚀</h1>
         <p>5. Sınıf Uzay ve Fen Bilimleri Portalı</p>
         
-        <!-- İsmail Eymen Aktürk, Elif Öznur Tokgöz, Tuna Çelik ve Ömer Eymen Şengül -->
+        <!-- İsmail Eymen Akturk, Elif Öznur Tokgöz, Tuna Çelik ve Ömer Eymen Şengül -->
         <div style="background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0,240,255,0.2); padding: 12px; border-radius: 10px; margin: 15px 0; font-size: 14px; line-height: 1.6;">
             <span style="color: #00f0ff; font-weight: bold;">Oluşturan:</span> İsmail Eymen Akturk<br>
             <span style="color: #38ef7d; font-weight: bold;">Katkı Sağlayan Öğretmen:</span> Elif Öznur Tokgöz<br>
@@ -276,6 +327,34 @@
         <button onclick="anaMenuyeDon()" class="buton" style="background: #6c757d; margin-top: 20px;">⬅️ Ana Menüye Dön</button>
     </div>
 
+    <!-- SAĞ ALTTA YÜZEN KULLANIM KILAVUZU BUTONU -->
+    <button type="button" class="yuzen-kilavuz-btn" onclick="kilavuzuAc()">📖 Kullanım Kılavuzu</button>
+
+    <!-- KULLANIM KILAVUZU PENCERESİ -->
+    <div class="kilavuz-modal-arka" id="kilavuzModal" onclick="if(event.target === this) kilavuzuKapat()">
+        <div class="kilavuz-modal-kutu">
+            <h2 style="color: #00f0ff; margin-top: 0;">📖 ASTROFEN Kullanım ve Yapım Kılavuzu</h2>
+            <p style="font-size: 14px; line-height: 1.6;">
+                <strong>1. Nasıl Yapıldı?</strong><br>
+                Bu portal; tek dosyalı HTML/CSS/JavaScript mimarisi üzerine kuruldu. İçerisine 60 kartlık (30 çift) eşleştirme oyunu, süreli ve 3 jokerli 100 soruluk dev quiz, 20 soruluk ünite testi ile Firebase destekli canlı ziyaretçi sayacı ve liderlik tablosu entegre edildi.
+            </p>
+            <p style="font-size: 14px; line-height: 1.6;">
+                <strong>2. Nasıl Kullanılır?</strong><br>
+                • <strong>60 Kartlı Oyun:</strong> Kapalı kartlara tıklayarak aynı uzay simgelerini eşleştir.<br>
+                • <strong>100 Soruluk Dev Quiz:</strong> Her soru için 25 saniyen vardır. İpucu, %50 Eleme ve Çift Cevap jokerlerini birer kez kullanabilirsin. Quiz sonunda adını yazarak liderlik tablosuna girebilirsin.<br>
+                • <strong>Konu Testi:</strong> 1. ünite (Güneş, Dünya ve Ay) sorularını süresiz çözebilirsin.
+            </p>
+            <p style="font-size: 14px; line-height: 1.6;">
+                <strong>3. Sitedeki Mevcut Bölümler (Otomatik Güncellenir):</strong>
+            </p>
+            <ul id="otomatikOzellikListesi" style="font-size: 14px; color: #38ef7d; line-height: 1.6; padding-left: 20px;"></ul>
+            <p style="font-size: 13px; color: #8c92ac; margin-top: 12px;">
+                <strong>Not:</strong> Bazı okul internetlerinde güvenlik filtresi nedeniyle erişim kısıtlanabilir; mobil veri ile sorunsuz açılır.
+            </p>
+            <button type="button" class="buton" style="background: #6c757d; margin-top: 10px;" onclick="kilavuzuKapat()">Kapat ✖️</button>
+        </div>
+    </div>
+
     <script>
         // --- FIREBASE BAĞLANTI AYARLARI ---
         const firebaseConfig = {
@@ -312,7 +391,30 @@
                     document.getElementById("sayacDegeri").innerText = deger;
                 });
             }
+
+            kilavuzListesiniGuncelle();
         });
+
+        function kilavuzListesiniGuncelle() {
+            const liste = document.getElementById("otomatikOzellikListesi");
+            const butonlar = document.querySelectorAll("#anaKart button.buton");
+            if (!liste) return;
+            liste.innerHTML = "";
+            butonlar.forEach((btn) => {
+                const li = document.createElement("li");
+                li.textContent = btn.textContent.trim();
+                liste.appendChild(li);
+            });
+        }
+
+        function kilavuzuAc() {
+            kilavuzListesiniGuncelle();
+            document.getElementById("kilavuzModal").style.display = "flex";
+        }
+
+        function kilavuzuKapat() {
+            document.getElementById("kilavuzModal").style.display = "none";
+        }
 
         let timerInterval = null;
 
@@ -555,7 +657,7 @@
 
             if (secim === q.dogru) {
                 if (timerInterval) clearInterval(timerInterval);
-                puan += 5; // 100 soru x 5 puan = 500 Tam Puan
+                puan += 5;
                 dogruSayisi++;
                 alert("Harika! Doğru cevap! 🚀 (+5 Puan)");
                 aktifSoru++;
@@ -696,20 +798,5 @@
             uniteSorusuGoster();
         }
     </script>
-<!-- SİTE EN ALT KULLANIM KILAVUZU -->
-<div id="kullanimKilavuzuKutusu" style="background: rgba(22, 27, 46, 0.9); border: 1px solid rgba(0, 240, 255, 0.3); border-radius: 14px; padding: 18px; max-width: 850px; width: 100%; margin: 25px auto 0 auto; text-align: left; color: #c3c7db;">
-    <details>
-        <summary style="cursor: pointer; font-weight: bold; color: #00f0ff; font-size: 16px;">
-            📖 ASTROFEN Kullanım Kılavuzu (Aç / Kapat)
-        </summary>
-        <div style="margin-top: 12px; font-size: 14px; line-height: 1.6;">
-            <p><strong>1. Nasıl Yapıldı?</strong> Tek dosyalı HTML yapısı, uzay temalı tasarım, 60 kartlık eşleştirme oyunu, 100 soruluk quiz, 20 soruluk ünite testi ve Firebase canlı ziyaretçi sayacı ile liderlik tablosu bir araya getirildi.</p>
-            <p><strong>2. Nasıl Kullanılır?</strong> Ana menüden istediğin bölümü seçip oyuna veya teste başlayabilirsin. Quizde 3 joker hakkın bulunur ve süre dolduğunda soru yanlış sayılır.</p>
-            <p><strong>3. Ekip:</strong> İsmail Eymen Aktürk (Oluşturan), Elif Öznur Tokgöz (Öğretmen), Tuna Çelik & Ömer Eymen Şengül (Katkı Sağlayan Öğrenciler).</p>
-            <ul id="otomatikOzellikListesi" style="margin: 8px 0 0 18px; color: #38ef7d;"></ul>
-            <p id="kilavuzGuncellemeNotu" style="margin-top: 10px; font-size: 12px; color: #8c92ac;"></p>
-        </div>
-    </details>
-</div>
 </body>
 </html>
