@@ -203,13 +203,35 @@
             background: #161b2e;
             border: 1px solid rgba(0, 240, 255, 0.45);
             border-radius: 16px;
-            max-width: 650px;
+            max-width: 720px;
             width: 100%;
             max-height: 85vh;
             overflow-y: auto;
-            padding: 24px;
+            padding: 26px;
             text-align: left;
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+            line-height: 1.65;
+        }
+        .kilavuz-bolum {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 240, 255, 0.16);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+        }
+        .kilavuz-bolum h3 {
+            margin: 0 0 8px 0;
+            color: #00f0ff;
+            font-size: 16px;
+        }
+        .kilavuz-bolum ul {
+            margin: 6px 0 0 18px;
+            padding: 0;
+            color: #d6daea;
+            font-size: 14px;
+        }
+        .kilavuz-bolum li {
+            margin-bottom: 5px;
         }
         @media (max-width: 650px) {
             .kart-grid-60 {
@@ -330,28 +352,51 @@
     <!-- SAĞ ALTTA YÜZEN KULLANIM KILAVUZU BUTONU -->
     <button type="button" class="yuzen-kilavuz-btn" onclick="kilavuzuAc()">📖 Kullanım Kılavuzu</button>
 
-    <!-- KULLANIM KILAVUZU PENCERESİ -->
+    <!-- DETAYLI KULLANIM KILAVUZU PENCERESİ -->
     <div class="kilavuz-modal-arka" id="kilavuzModal" onclick="if(event.target === this) kilavuzuKapat()">
         <div class="kilavuz-modal-kutu">
-            <h2 style="color: #00f0ff; margin-top: 0;">📖 ASTROFEN Kullanım ve Yapım Kılavuzu</h2>
-            <p style="font-size: 14px; line-height: 1.6;">
-                <strong>1. Nasıl Yapıldı?</strong><br>
-                Bu portal; tek dosyalı HTML/CSS/JavaScript mimarisi üzerine kuruldu. İçerisine 60 kartlık (30 çift) eşleştirme oyunu, süreli ve 3 jokerli 100 soruluk dev quiz, 20 soruluk ünite testi ile Firebase destekli canlı ziyaretçi sayacı ve liderlik tablosu entegre edildi.
+            <h2 style="color: #00f0ff; margin-top: 0;">📖 ASTROFEN — Detaylı Kullanım ve Yapım Kılavuzu</h2>
+            <p style="font-size: 14px; color: #c3c7db;">
+                5. Sınıf Uzay ve Fen Bilimleri (Güneş, Dünya ve Ay) konularını oyun ve testlerle pekiştirmek için hazırlanan bu portalın baştan sona yapım sürecini ve kullanım adımlarını aşağıda bulabilirsin.
             </p>
-            <p style="font-size: 14px; line-height: 1.6;">
-                <strong>2. Nasıl Kullanılır?</strong><br>
-                • <strong>60 Kartlı Oyun:</strong> Kapalı kartlara tıklayarak aynı uzay simgelerini eşleştir.<br>
-                • <strong>100 Soruluk Dev Quiz:</strong> Her soru için 25 saniyen vardır. İpucu, %50 Eleme ve Çift Cevap jokerlerini birer kez kullanabilirsin. Quiz sonunda adını yazarak liderlik tablosuna girebilirsin.<br>
-                • <strong>Konu Testi:</strong> 1. ünite (Güneş, Dünya ve Ay) sorularını süresiz çözebilirsin.
-            </p>
-            <p style="font-size: 14px; line-height: 1.6;">
-                <strong>3. Sitedeki Mevcut Bölümler (Otomatik Güncellenir):</strong>
-            </p>
-            <ul id="otomatikOzellikListesi" style="font-size: 14px; color: #38ef7d; line-height: 1.6; padding-left: 20px;"></ul>
-            <p style="font-size: 13px; color: #8c92ac; margin-top: 12px;">
-                <strong>Not:</strong> Bazı okul internetlerinde güvenlik filtresi nedeniyle erişim kısıtlanabilir; mobil veri ile sorunsuz açılır.
-            </p>
-            <button type="button" class="buton" style="background: #6c757d; margin-top: 10px;" onclick="kilavuzuKapat()">Kapat ✖️</button>
+
+            <div class="kilavuz-bolum">
+                <h3>🛠️ 1. Site Baştan Sona Nasıl Yapıldı?</h3>
+                <ul>
+                    <li><strong>Tek Dosyalı Mimari (index.html):</strong> Sayfa yapısı, uzay temalı gradyan arka plan, cam efektli kartlar ve mobil/masaüstü uyumlu CSS kuralları tek bir HTML dosyasında toplandı.</li>
+                    <li><strong>60 Kartlık Eşleştirme Oyunu:</strong> 30 farklı uzay simgesi çiftler halinde (toplam 60 kart) karıştırılarak her oyunda farklı dizilimle açılacak şekilde kurgulandı.</li>
+                    <li><strong>100 Soruluk Dev Quiz ve 20 Soruluk Ünite Testi:</strong> 1. ünite kazanımlarına yönelik soru havuzları oluşturuldu; dev quiz bölümüne 25 saniyelik süre sayacı, puan yükseldikçe değişen astronot unvanları ve 3 joker hakkı eklendi.</li>
+                    <li><strong>Canlı Sayaç ve Küresel Liderlik Tablosu:</strong> Firebase Realtime Database bağlantısı kurularak ziyaretçi sayısının anlık takip edilmesi ve quiz sonunda oyuncuların skorlarını kaydedebilmesi sağlandı.</li>
+                    <li><strong>Ekip Künyesi ve Yüzen Kılavuz:</strong> Ana ekranda projeyi oluşturan ve katkı sağlayan kişilerin künyesi yer aldı; sağ alt köşeye ise site bölümlerini otomatik güncelleyen yüzen kullanım kılavuzu butonu eklendi.</li>
+                </ul>
+            </div>
+
+            <div class="kilavuz-bolum">
+                <h3>🎮 2. Bölümler Nasıl Kullanılır?</h3>
+                <ul>
+                    <li><strong>Ana Menü ve Künye:</strong> Açılışta proje başlığı, ekip bilgileri (Oluşturan: İsmail Eymen Akturk; Katkı Sağlayan Öğretmen: Elif Öznur Tokgöz; Katkı Sağlayan Öğrenciler: Tuna Çelik & Ömer Eymen Şengül), bölüm butonları ve canlı ziyaretçi sayacı görünür.</li>
+                    <li><strong>60 Kartlı Uzay Çevirmece Oyunu:</strong> Kapalı (❓) kartlara tıklayarak sembolleri aç. İki kart aynıysa eşleşir; farklıysa kısa süre sonra tekrar kapanır. Tüm çiftleri bulduğunda <em>Ana Menüye Dön</em> tuşuyla menüye dönebilirsin.</li>
+                    <li><strong>100 Soruluk Dev Quiz (3 Jokerli):</strong> Her soru için <strong>25 saniye</strong> süren vardır; süre bittiğinde soru yanlış sayılır ve sonraki soruya geçilir. Her doğru cevap <strong>+5 puan</strong> kazandırır (toplam 500 puan). Puan arttıkça <em>Çaylak Astronot</em> unvanından <em>Evrenin Profesörü</em> unvanına kadar yükselirsin.</li>
+                    <li><strong>Joker Kullanımı (Her biri 1 kez):</strong> <em>💡 İpucu</em> soruya dair kısa ipucu verir; <em>🌓 %50 Eleme</em> iki yanlış seçeneği gizler; <em>🎯 Çift Cevap</em> ilk seçimin yanlışsa ikinci bir hak tanır. Quiz bitince adını girerek skorunu küresel tabloya kaydedebilirsin.</li>
+                    <li><strong>1. Ünite Konu Testleri (20 Soru):</strong> <em>Güneş, Dünya ve Ay</em> konusuna odaklanan 20 soruluk testi süre baskısı olmadan çözüp test sonunda doğru, yanlış ve toplam puan (100 üzerinden) özetini görebilirsin.</li>
+                    <li><strong>Küresel Liderlik Tablosu:</strong> Kaydedilen skorları en yüksek puandan başlayarak sıralı şekilde görüntüler.</li>
+                </ul>
+            </div>
+
+            <div class="kilavuz-bolum">
+                <h3>📌 3. Sitedeki Güncel Bölümler (Otomatik Listelenir)</h3>
+                <ul id="otomatikOzellikListesi" style="color: #38ef7d;"></ul>
+            </div>
+
+            <div class="kilavuz-bolum">
+                <h3>⚠️ 4. Dikkat Edilecek Noktalar ve Ağ Bilgisi</h3>
+                <ul>
+                    <li><strong>Okul İnterneti Filtreleri:</strong> Bazı okul ağlarında güvenlik duvarı veya filtreler nedeniyle site açılmayabilir; böyle durumlarda mobil veri veya farklı bir internet bağlantısıyla sorunsuz erişilebilir.</li>
+                    <li><strong>Sayfa Yenileme ve Çıkış:</strong> Aktif bir quiz veya test sırasında sayfayı yenilersen o turdaki ilerlemen sıfırlanır; menüye dönmek için her ekranın altındaki geri butonunu kullanabilirsin.</li>
+                </ul>
+            </div>
+
+            <button type="button" class="buton" style="background: #6c757d; margin-top: 8px;" onclick="kilavuzuKapat()">Kapat ✖️</button>
         </div>
     </div>
 
