@@ -70,7 +70,7 @@
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(0, 240, 255, 0.4);
             color: white;
-            padding: 12px;
+            padding: 12px 16px;
             border-radius: 8px;
             cursor: pointer;
             font-size: 15px;
@@ -286,7 +286,7 @@
     <div class="kart" id="quizKart" style="display: none; text-align: left;">
         <h2 style="color: #00f0ff; text-align: center;">⚡ 1. Ünite 100 Soruluk Dev Quiz 🚀</h2>
         <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 10px; color: #ff0080;">
-            <span id="quizSoruNo">Soru: 1/100</span>
+            <span id="quizSoruNo">Soru: 1 / 100</span>
             <span id="puanYazisi">Puan: 0</span>
             <span id="sureYazisi" style="color: #ffcc00;">Süre: 25 sn</span>
         </div>
@@ -320,7 +320,7 @@
     <div class="kart" id="uniteTestKart" style="display: none; text-align: left;">
         <h3 id="uniteBaslik" style="color: #38ef7d; text-align: center;">1. Ünite Testi</h3>
         <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 15px; color: #00f0ff;">
-            <span id="uniteSoruNo">Soru: 1/20</span>
+            <span id="uniteSoruNo">Soru: 1 / 20</span>
             <span id="unitePuanYazisi">Puan: 0</span>
         </div>
         
@@ -365,7 +365,7 @@
                 <ul>
                     <li><strong>Tek Dosyalı Mimari (index.html):</strong> Sayfa yapısı, uzay temalı gradyan arka plan, cam efektli kartlar ve mobil/masaüstü uyumlu CSS kuralları tek bir HTML dosyasında toplandı.</li>
                     <li><strong>60 Kartlık Eşleştirme Oyunu:</strong> 30 farklı uzay simgesi çiftler halinde (toplam 60 kart) karıştırılarak her oyunda farklı dizilimle açılacak şekilde kurgulandı.</li>
-                    <li><strong>100 Soruluk Dev Quiz ve 20 Soruluk Ünite Testi:</strong> 1. ünite kazanımlarına yönelik soru havuzları oluşturuldu; dev quiz bölümüne 25 saniyelik süre sayacı, puan yükseldikçe değişen astronot unvanları ve 3 joker hakkı eklendi.</li>
+                    <li><strong>100 Soruluk Dev Quiz ve 20 Soruluk Ünite Testi:</strong> 1. ünite kazanımlarına yönelik 100 farklı soru havuzu oluşturuldu; dev quiz bölümüne 25 saniyelik süre sayacı, puan yükseldikçe değişen astronot unvanları ve 3 joker hakkı eklendi.</li>
                     <li><strong>Canlı Sayaç ve Küresel Liderlik Tablosu:</strong> Firebase Realtime Database bağlantısı kurularak ziyaretçi sayısının anlık takip edilmesi ve quiz sonunda oyuncuların skorlarını kaydedebilmesi sağlandı.</li>
                     <li><strong>Ekip Künyesi ve Yüzen Kılavuz:</strong> Ana ekranda projeyi oluşturan ve katkı sağlayan kişilerin künyesi yer aldı; sağ alt köşeye ise site bölümlerini otomatik güncelleyen yüzen kullanım kılavuzu butonu eklendi.</li>
                 </ul>
@@ -559,38 +559,109 @@
             });
         }
 
-        // --- 1. ÜNİTEYE ÖZEL 100 SORULUK DEV HAVUZ ---
+        // --- 1. ÜNİTEYE ÖZEL 100 FARKLI SORUDAN OLUŞAN DEV HAVUZ (KARIŞIK ŞIKLI) ---
         const unite1YuzSoruHavuzu = [
-            { soru: "Güneş'in şekli hangi gök cismine benzer?", secenekler: ["Küre", "Silindir", "Kare", "Üçgen"], dogru: 0, ipucu: "Top şeklindedir." },
-            { soru: "Güneş, Dünya'mıza en yakın nedir?", secenekler: ["Yıldız", "Gezegen", "Uydu", "Meteor"], dogru: 0, ipucu: "Isı ve ışık yayar." },
-            { soru: "Ay'ın Dünya'ya göre konumu sürekli değiştiği için ne gözlenir?", secenekler: ["Mevsimler", "Ay'ın Evreleri", "Gece ve Gündüz", "Yıllar"], dogru: 1, ipucu: "Şekli değişiyor gibi görünür." },
-            { soru: "Aşağıdakilerden hangisi Ay'ın ana evrelerinden biri değildir?", secenekler: ["Yeni Ay", "Mavi Ay", "Dolunay", "İlk Dördün"], dogru: 1, ipucu: "Renk ismiyle bilinir." },
-            { soru: "Yeni ay ile ilk dördün arasında hangi ara evre görülür?", secenekler: ["Şişkin Ay", "Son Dördün", "Hilal", "Dolunay"], dogru: 2, ipucu: "Tırnak şeklindedir." },
-            { soru: "Güneş kendi etrafında hangi yöne doğru döner?", secenekler: ["Batıdan Doğuya", "Doğudan Batıya", "Kuzeyden Güneye", "Dönmez"], dogru: 0, ipucu: "Saatin tersi yönde." },
-            { soru: "Dünya'nın kendi etrafındaki bir tam turu ne kadar sürer?", secenekler: ["1 yıl", "1 ay", "1 gün (24 saat)", "1 hafta"], dogru: 2, ipucu: "Bir gündüz ve bir gece süresi." },
-            { soru: "Ay'ın yüzeyindeki derin çukurlara ne ad verilir?", secenekler: ["Krater", "Dağ", "Vadi", "Tepe"], dogru: 0, ipucu: "Göktaşlarının çarpmasıyla oluşur." },
-            { soru: "Ay'da atmosferin durumu nasıldır?", secenekler: ["Çok kalındır", "Yok denecek kadar azdır", "Yağmurludur", "Bulutludur"], dogru: 1, ipucu: "Hava tabakası yok gibidir." },
-            { soru: "İlk dördün evresinden yaklaşık 1 hafta sonra hangi evre görülür?", secenekler: ["Yeni Ay", "Hilal", "Dolunay", "Son Dördün"], dogru: 2, ipucu: "Tam parlak daire." },
-            { soru: "Güneş, Dünya ve Ay büyüklükleri karşılaştırıldığında en büyüğü hangisidir?", secenekler: ["Güneş", "Dünya", "Ay", "Hepsi eşittir"], dogru: 0, ipucu: "İçine milyonlarca Dünya sığabilir." },
-            { soru: "Ay'ın ana evrelerinin tamamlanması süreci (bir döngü) ne kadardır?", secenekler: ["24 saat", "29,5 gün", "1 yıl", "7 gün"], dogru: 1, ipucu: "Yaklaşık bir aydır." },
-            { soru: "Dünya'nın Güneş etrafında dolanması sonucunda ne oluşur?", secenekler: ["Gece ve gündüz", "Mevsimler", "Ay evreleri", "Rüzgar"], dogru: 1, ipucu: "Yıl boyunca değişen hava durumları." },
-            { soru: "Aşağıdakilerden hangisi Ay'ın hareketlerinden biri değildir?", secenekler: ["Kendi etrafında dönme", "Dünya etrafında dolanma", "Güneş etrafında dolanma", "Dünya ile birlikte Güneş etrafında dolanma"], dogru: 2, ipucu: "Güneş etrafında tek başına dolanmaz." },
-            { soru: "Son dördün evresinden sonra hangi ana evreye geçilir?", secenekler: ["Dolunay", "Yeni Ay", "İlk Dördün", "Şişkin Ay"], dogru: 1, ipucu: "Karanlık evre." },
-            { soru: "Güneş hangi yapıdadır?", secenekler: ["Katı taş", "Gaz bulutu", "Buz kütlesi", "Sıvı okyanus"], dogru: 1, ipucu: "Yoğun sıcak gazlardan oluşur." },
-            { soru: "Ay kendi etrafındaki ve Dünya etrafındaki turunu yaklaşık ne kadarda tamamlar?", secenekler: ["1 günde", "27 gün 8 saatte", "1 yılda", "6 ayda"], dogru: 1, ipucu: "Yaklaşık 27-28 gün." },
-            { soru: "Geceleri gökyüzünde Ay'ı parlak görmemizin sebebi nedir?", secenekler: ["Kendi ışığını üretmesi", "Güneş'ten aldığı ışığı yansıtması", "Yıldız olması", "Elektrik üretmesi"], dogru: 1, ipucu: "Ayna gibi yansıtır." },
-            { soru: "Dünya'dan bakıldığında Ay'ın hep aynı yüzünün görülmesinin nedeni nedir?", secenekler: ["Dönme sürelerinin eşit olması", "Ay'ın hiç dönmemesi", "Dünya'nın dönmemesi", "Şeklinin yuvarlak olması"], dogru: 0, ipucu: "Hareket hızları denktir." },
-            { soru: "Aşağıdakilerden hangisi gök cismi değildir?", secenekler: ["Yıldız", "Bulut", "Gezegen", "Uydu"], dogru: 1, ipucu: "Atmosferdeki su buharıdır." }
+            { soru: "Güneş'in şekli aşağıdakilerden hangisine benzer?", secenekler: ["Silindir", "Küre", "Küp", "Koni"], dogru: 1, ipucu: "Futbol topuna benzer." },
+            { soru: "Dünya'mıza en yakın yıldız hangisidir?", secenekler: ["Kutup Yıldızı", "Sirius", "Güneş", "Çoban Yıldızı"], dogru: 2, ipucu: "Gündüzleri gökyüzünü aydınlatır." },
+            { soru: "Ay'ın Dünya etrafında dolanması sonucunda ne gözlemlenir?", secenekler: ["Mevsimler", "Gece ve gündüz", "Ay'ın evreleri", "Yıllar"], dogru: 2, ipucu: "Hilal ve Dolunay gibi görünümler oluşur." },
+            { soru: "Aşağıdakilerden hangisi Ay'ın ana evrelerinden biri değildir?", secenekler: ["Yeni Ay", "İlk Dördün", "Dolunay", "Mavi Ay"], dogru: 3, ipucu: "Renk adı taşıyan bir evre yoktur." },
+            { soru: "Yeni Ay ile İlk Dördün arasında görülen ara evre hangisidir?", secenekler: ["Hilal", "Şişkin Ay", "Son Dördün", "Dolunay"], dogru: 0, ipucu: "İnce bir yay veya tırnak gibidir." },
+            { soru: "Güneş kendi ekseni etrafında hangi yöne döner?", secenekler: ["Doğudan batıya", "Batıdan doğuya", "Kuzeyden güneye", "Dönme hareketi yapmaz"], dogru: 1, ipucu: "Saat yönünün tersine döner." },
+            { soru: "Dünya'nın kendi ekseni etrafındaki bir tam dönüşü ne kadar sürer?", secenekler: ["1 yıl", "1 ay", "1 hafta", "24 saat"], dogru: 3, ipucu: "Bir tam gün kadardır." },
+            { soru: "Ay yüzeyinde göktaşlarının çarpmasıyla oluşan çukurlara ne ad verilir?", secenekler: ["Krater", "Vadi", "Kanyon", "Yanardağ"], dogru: 0, ipucu: "K harfi ile başlar." },
+            { soru: "Ay'ın atmosferi ile ilgili hangisi doğrudur?", secenekler: ["Çok kalındır", "Yok denecek kadar azdır", "Sürekli yağmur yağar", "Bulutlarla kaplıdır"], dogru: 1, ipucu: "Hava olayları görülmez." },
+            { soru: "İlk Dördün evresinden yaklaşık 1 hafta sonra hangi evre görülür?", secenekler: ["Yeni Ay", "Son Dördün", "Dolunay", "Hilal"], dogru: 2, ipucu: "Ay'ın tamamı parlak görünür." },
+            { soru: "Güneş, Dünya ve Ay büyükten küçüğe doğru nasıl sıralanır?", secenekler: ["Dünya - Güneş - Ay", "Güneş - Ay - Dünya", "Ay - Dünya - Güneş", "Güneş - Dünya - Ay"], dogru: 3, ipucu: "En büyüğü yıldız, en küçüğü uydudur." },
+            { soru: "Ay'ın tüm evrelerini tamamlayıp aynı evreye tekrar gelmesi ne kadar sürer?", secenekler: ["24 saat", "7 gün", "29,5 gün", "365 gün"], dogru: 2, ipucu: "Yaklaşık bir ay sürer." },
+            { soru: "Dünya'nın Güneş etrafında dolanması sonucunda ne oluşur?", secenekler: ["Gece ve gündüz", "Mevsimler", "Ay tutulması", "Rüzgarlar"], dogru: 1, ipucu: "İlkbahar, yaz, sonbahar ve kış." },
+            { soru: "Aşağıdakilerden hangisi Ay'ın hareketlerinden biri değildir?", secenekler: ["Kendi etrafında dönme", "Dünya etrafında dolanma", "Güneş etrafında tek başına dolanma", "Dünya ile birlikte Güneş etrafında dolanma"], dogru: 2, ipucu: "Ay, Dünya'ya bağlı olarak dolanır." },
+            { soru: "Son Dördün evresinden yaklaşık 1 hafta sonra hangi evre görülür?", secenekler: ["Yeni Ay", "Dolunay", "İlk Dördün", "Şişkin Ay"], dogru: 0, ipucu: "Ay'ın karanlık yüzü bize döner." },
+            { soru: "Güneş hangi maddelerden oluşur?", secenekler: ["Katı kayalardan", "Sıcak gazlardan", "Buz kütlelerinden", "Sıvı metallerden"], dogru: 1, ipucu: "Hidrojen ve helyum içerir." },
+            { soru: "Ay'ın kendi etrafında dönme süresi ne kadardır?", secenekler: ["1 gün", "1 yıl", "Yaklaşık 27,3 gün", "12 saat"], dogru: 2, ipucu: "Dünya etrafında dolanma süresiyle aynıdır." },
+            { soru: "Geceleri Ay'ı parlak görmemizin sebebi nedir?", secenekler: ["Kendi ışığını üretmesi", "Yıldız olması", "Güneş'ten aldığı ışığı yansıtması", "Elektrik yayması"], dogru: 2, ipucu: "Ay bir ışık kaynağı değildir." },
+            { soru: "Dünya'dan bakıldığında Ay'ın hep aynı yüzünün görülmesinin nedeni nedir?", secenekler: ["Ay'ın hiç dönmemesi", "Dönme ve dolanma sürelerinin eşit olması", "Dünya'nın dönmemesi", "Ay'ın çok uzak olması"], dogru: 1, ipucu: "İki hareketini aynı sürede tamamlar." },
+            { soru: "Aşağıdakilerden hangisi bir gök cismi değildir?", secenekler: ["Bulut", "Yıldız", "Gezegen", "Uydu"], dogru: 0, ipucu: "Dünya atmosferindeki su buharıdır." },
+            { soru: "Güneş'in yüzeyindeki daha soğuk ve koyu renkli bölgelere ne denir?", secenekler: ["Krater", "Güneş lekesi", "Kara delik", "Kutup"], dogru: 1, ipucu: "Galileo teleskopla gözlemlemiştir." },
+            { soru: "Güneş lekelerini ilk kez gözlemleyerek Güneş'in döndüğünü kanıtlayan bilim insanı kimdir?", secenekler: ["Newton", "Galileo Galilei", "Einstein", "Pasteur"], dogru: 1, ipucu: "Teleskop kullanan İtalyan bilgin." },
+            { soru: "Ay'da ayak izlerinin yıllarca bozulmadan kalmasının sebebi nedir?", secenekler: ["Zeminin beton olması", "Hava olaylarının (rüzgar, yağmur) olmaması", "Yer çekiminin çok fazla olması", "Sürekli kar yağması"], dogru: 1, ipucu: "Atmosferi olmadığı için rüzgar esmez." },
+            { soru: "İlk Dördün ile Dolunay arasında görülen ara evre hangisidir?", secenekler: ["Hilal", "Yeni Ay", "Şişkin Ay", "Son Dördün"], dogru: 2, ipucu: "Dolunaydan biraz daha az aydınlıktır." },
+            { soru: "Dolunay ile Son Dördün arasında görülen ara evre hangisidir?", secenekler: ["Yeni Ay", "Hilal", "İlk Dördün", "Şişkin Ay"], dogru: 3, ipucu: "Yarımdan fazla aydınlık görünür." },
+            { soru: "Son Dördün ile Yeni Ay arasında görülen ara evre hangisidir?", secenekler: ["Şişkin Ay", "Hilal", "Dolunay", "İlk Dördün"], dogru: 1, ipucu: "Ters C harfine benzer." },
+            { soru: "Güneş ve Ay gökyüzünde neden neredeyse aynı büyüklükte görünür?", secenekler: ["Gerçek boyutları aynı olduğu için", "Güneş Dünya'ya çok daha uzak olduğu için", "Ay Güneş'ten büyük olduğu için", "Atmosfer büyüttüğü için"], dogru: 1, ipucu: "Uzak cisimler olduğundan küçük görünür." },
+            { soru: "Ay'a ilk ayak basan astronot kimdir?", secenekler: ["Yuri Gagarin", "Neil Armstrong", "Buzz Aldrin", "Alper Gezeravcı"], dogru: 1, ipucu: "1969 yılında Apollo 11 ile gitmiştir." },
+            { soru: "Uzaya çıkan ilk insan kimdir?", secenekler: ["Neil Armstrong", "Yuri Gagarin", "Galileo", "Ali Kuşçu"], dogru: 1, ipucu: "Rus kozmonot." },
+            { soru: "İlk Türk astronot kimdir?", secenekler: ["Aziz Sancar", "Alper Gezeravcı", "Cahit Arf", "Vecihi Hürkuş"], dogru: 1, ipucu: "2024 yılında Uluslararası Uzay İstasyonu'na gitmiştir." },
+            { soru: "Ay'ın yer çekimi Dünya'nın yer çekiminin yaklaşık kaçta kaçıdır?", secenekler: ["2 katı", "6'da 1'i", "10 katı", "Eşittir"], dogru: 1, ipucu: "Astronotlar bu yüzden çok yükseğe zıplayabilir." },
+            { soru: "Dünya'da 60 kg gelen bir astronot Ay'a giderse kütlesi ne olur?", secenekler: ["10 kg olur", "60 kg kalır", "360 kg olur", "0 kg olur"], dogru: 1, ipucu: "Kütle değişmeyen madde miktarıdır." },
+            { soru: "Güneş'e doğrudan çıplak gözle veya teleskopla bakmak neden tehlikelidir?", secenekler: ["Güneş'in soğuk olması", "Göz sağlığına kalıcı zarar verebilmesi", "Ay'ın görünmesini engellemesi", "Baş dönmesi yapması"], dogru: 1, ipucu: "Çok güçlü ışık ve enerji yayar." },
+            { soru: "Aşağıdakilerden hangisi Ay'ın ana evrelerinden biridir?", secenekler: ["Hilal", "Şişkin Ay", "Son Dördün", "Yarım Ay"], dogru: 2, ipucu: "Dört ana evreden biridir." },
+            { soru: "Ay'ın Dünya'ya bakan yüzünün tamamen karanlık olduğu ana evre hangisidir?", secenekler: ["Dolunay", "Yeni Ay", "İlk Dördün", "Son Dördün"], dogru: 1, ipucu: "Bu evrede Ay gökyüzünde zor fark edilir." },
+            { soru: "Ay'ın sağ yarısının aydınlık (D harfi şeklinde) görüldüğü evre hangisidir?", secenekler: ["Son Dördün", "Yeni Ay", "İlk Dördün", "Dolunay"], dogru: 2, ipucu: "D harfi gibi düz görünür." },
+            { soru: "Ay'ın sol yarısının aydınlık (ters D harfi şeklinde) görüldüğü evre hangisidir?", secenekler: ["İlk Dördün", "Son Dördün", "Dolunay", "Yeni Ay"], dogru: 1, ipucu: "Dolunaydan 1 hafta sonra görülür." },
+            { soru: "İki ana evre arasında geçen süre yaklaşık ne kadardır?", secenekler: ["1 gün", "1 hafta (7 gün)", "1 ay", "1 yıl"], dogru: 1, ipucu: "29,5 günün dörde bölümü." },
+            { soru: "Güneş'in katmanlı bir yapısı var mıdır?", secenekler: ["Hayır, tek parçadır", "Evet, içten dışa doğru katmanları vardır", "Sadece çekirdeği vardır", "Sadece kabuğu vardır"], dogru: 1, ipucu: "Dünya gibi katmanlardan oluşur." },
+            { soru: "Dünya'nın Güneş etrafındaki bir tam dolanımı ne kadar sürer?", secenekler: ["24 saat", "29,5 gün", "365 gün 6 saat", "30 gün"], dogru: 2, ipucu: "1 yıl olarak adlandırılır." },
+            { soru: "Dünya kendi ekseni etrafında hangi yönde döner?", secenekler: ["Doğudan batıya", "Batıdan doğuya", "Kuzeyden güneye", "Güneyden kuzeye"], dogru: 1, ipucu: "Güneş'in doğudan doğup batıdan batmasının sebebidir." },
+            { soru: "Güneş'in doğudan doğup batıdan batıyormuş gibi görünmesinin sebebi nedir?", secenekler: ["Güneş'in Dünya etrafında dolanması", "Dünya'nın batıdan doğuya dönmesi", "Ay'ın Güneş'i itmesi", "Güneş'in çok hızlı hareket etmesi"], dogru: 1, ipucu: "Dünya'nın kendi ekseni etrafındaki dönüşü." },
+            { soru: "Ay'da gece ve gündüz arasındaki sıcaklık farkının çok fazla olmasının nedeni nedir?", secenekler: ["Güneş'e çok yakın olması", "Atmosferinin yok denecek kadar az olması", "Çok hızlı dönmesi", "Sürekli yağmur yağması"], dogru: 1, ipucu: "Isıyı tutacak bir hava tabakası yoktur." },
+            { soru: "Ay'da sesin iletilememesinin (astronotların telsizle konuşmasının) sebebi nedir?", secenekler: ["Kulaklıkların bozulması", "Sesin yayılması için gereken hava (atmosfer) olmaması", "Çok rüzgar esmesi", "Ay'ın çok soğuk olması"], dogru: 1, ipucu: "Ses boşlukta yayılmaz." },
+            { soru: "Güneş'in şeklini küreye benzeterek bilimsel çalışmalar yapan Türk-İslam bilgini kimdir?", secenekler: ["Ali Kuşçu", "İbn-i Sina", "Mimar Sinan", "Evliya Çelebi"], dogru: 0, ipucu: "Fatih Sultan Mehmet döneminde yaşamış astronom." },
+            { soru: "Dünya'nın şekli nasıldır?", secenekler: ["Tam düz bir tepsi gibidir", "Kutuplardan basık, ekvatordan şişkin küre (geoit)", "Tam bir küp şeklindedir", "Üçgen piramit gibidir"], dogru: 1, ipucu: "Küreye benzer." },
+            { soru: "Güneş sistemindeki ısı ve ışık kaynağımız hangisidir?", secenekler: ["Ay", "Mars", "Güneş", "Venüs"], dogru: 2, ipucu: "Yaşamın devamı için enerjisini kullanırız." },
+            { soru: "Aşağıdakilerden hangisi doğal ışık kaynağıdır?", secenekler: ["Ay", "El feneri", "Güneş", "Ayna"], dogru: 2, ipucu: "Kendi enerjisiyle ışık yayar." },
+            { soru: "Ay'ın yüzeyinde neden çok sayıda krater bulunur?", secenekler: ["Volkanlar patladığı için", "Atmosferi olmadığı için göktaşları yanmadan çarptığı için", "İnsanlar kazdığı için", "Depremler olduğu için"], dogru: 1, ipucu: "Atmosfer göktaşlarını parçalar, Ay'da bu koruma yoktur." },
+            { soru: "Güneş'in içine yaklaşık kaç tane Dünya sığabilir?", secenekler: ["10 tane", "100 tane", "1 milyondan fazla", "500 tane"], dogru: 2, ipucu: "Güneş Dünya'dan çok daha büyüktür." },
+            { soru: "Dünya'nın içine yaklaşık kaç tane Ay sığabilir?", secenekler: ["4 tane", "50 tane", "1000 tane", "2 tane"], dogru: 1, ipucu: "Dünya'nın çapı Ay'ın çapının yaklaşık 4 katıdır." },
+            { soru: "Güneş kendi ekseni etrafındaki bir tam turunu yaklaşık kaç günde tamamlar?", secenekler: ["1 günde", "Yaklaşık 25 günde", "365 günde", "100 günde"], dogru: 1, ipucu: "Güneş lekelerinin hareketinden hesaplanmıştır." },
+            { soru: "Ay'ın Dünya etrafındaki dolanma yönü nasıldır?", secenekler: ["Doğudan batıya", "Batıdan doğuya (saat yönünün tersi)", "Kuzeyden güneye", "Dolanmaz"], dogru: 1, ipucu: "Dünya ve Güneş ile aynı yöndedir." },
+            { soru: "Aşağıdaki gök cisimlerinden hangisi sadece dönme hareketi yapar, başka bir cismin etrafında dolanmaz?", secenekler: ["Ay", "Dünya", "Güneş", "Yapay uydu"], dogru: 2, ipucu: "Sistemin merkezindedir." },
+            { soru: "Dolunay evresi görüldükten yaklaşık 2 hafta sonra hangi evre görülür?", secenekler: ["İlk Dördün", "Yeni Ay", "Son Dördün", "Dolunay"], dogru: 1, ipucu: "İki ana evre sonrası." },
+            { soru: "Yeni Ay evresi görüldükten yaklaşık 2 hafta sonra hangi evre görülür?", secenekler: ["Dolunay", "İlk Dördün", "Son Dördün", "Hilal"], dogru: 0, ipucu: "Ay'ın tamamının aydınlandığı evre." },
+            { soru: "Ay'ın ara evreleri toplam kaç tanedir?", secenekler: ["2", "4", "6", "8"], dogru: 1, ipucu: "İki Hilal ve iki Şişkin Ay vardır." },
+            { soru: "Ay'ın ana evreleri toplam kaç tanedir?", secenekler: ["2", "3", "4", "5"], dogru: 2, ipucu: "Yeni Ay, İlk Dördün, Dolunay, Son Dördün." },
+            { soru: "Hangi evrede Ay, Dünya ile Güneş'in arasında yer alır?", secenekler: ["Dolunay", "Yeni Ay", "İlk Dördün", "Son Dördün"], dogru: 1, ipucu: "Güneş'e bakan yüzü aydınlanır, bize karanlık yüzü kalır." },
+            { soru: "Hangi evrede Dünya, Güneş ile Ay'ın arasında yer alır?", secenekler: ["Yeni Ay", "İlk Dördün", "Dolunay", "Hilal"], dogru: 2, ipucu: "Ay'ın bize bakan tüm yüzü Güneş ışığı alır." },
+            { soru: "Güneş'in yaydığı ısının ve ışığın kaynağı nedir?", secenekler: ["İçindeki odunların yanması", "Gazların çok yüksek sıcaklıkta tepkimeye girmesi", "Elektrik santralleri", "Ay'dan gelen yansıma"], dogru: 1, ipucu: "Hidrojen gazının helyuma dönüşmesi." },
+            { soru: "Ay'da rüzgar ve yağmur gibi hava olaylarının görülmemesinin temel nedeni nedir?", secenekler: ["Güneş'e uzak olması", "Atmosferinin olmaması", "Çok küçük olması", "Kendi etrafında dönmesi"], dogru: 1, ipucu: "Hava tabakası yoktur." },
+            { soru: "Ay yüzeyini incelemek için kullanılan en temel gözlem aracı hangisidir?", secenekler: ["Mikroskop", "Teleskop", "Stetoskop", "Periskop"], dogru: 1, ipucu: "Uzak gök cisimlerini yakınlaştırır." },
+            { soru: "Güneş'in rengi aslında hangi renge daha yakındır?", secenekler: ["Kırmızı", "Beyaz", "Mavi", "Yeşil"], dogru: 1, ipucu: "Atmosferimiz nedeniyle sarı-turuncu görünür." },
+            { soru: "Dünya'nın tek doğal uydusu hangisidir?", secenekler: ["Güneş", "Ay", "Türksat", "Mars"], dogru: 1, ipucu: "Geceleri gökyüzünde gördüğümüz gök cismi." },
+            { soru: "Aşağıdakilerden hangisi Dünya'nın yapay uydularından biridir?", secenekler: ["Ay", "Göktürk-1", "Güneş", "Venüs"], dogru: 1, ipucu: "İnsan yapımı haberleşme/gözlem uydusu." },
+            { soru: "Ay'ın dünyadan görünmeyen kısmına ne ad verilir?", secenekler: ["Ay'ın karanlık (arka) yüzü", "Yeni Ay", "Krater", "Hilal"], dogru: 0, ipucu: "Sadece uzay araçlarıyla fotoğraflanabilir." },
+            { soru: "Güneş, Dünya ve Ay modelinde Güneş'i karpuzla temsil edersek Dünya neye benzer?", secenekler: ["Kavun", "Mercimek tanesi", "Basketbol topu", "Portakal"], dogru: 1, ipucu: "Güneş Dünya'dan çok daha büyüktür." },
+            { soru: "Güneş, Dünya ve Ay modelinde Dünya'yı portakalla temsil edersek Ay neye benzer?", secenekler: ["Karpuz", "Nohut veya bezelye tanesi", "Elma", "Kavun"], dogru: 1, ipucu: "Ay Dünya'nın dörtte biri kadardır." },
+            { soru: "Gece ve gündüzün birbirini takip etmesinin sebebi nedir?", secenekler: ["Dünya'nın Güneş etrafında dolanması", "Dünya'nın kendi ekseni etrafında dönmesi", "Ay'ın evreleri", "Güneş'in dönmesi"], dogru: 1, ipucu: "24 saatlik hareketin sonucudur." },
+            { soru: "Güneş'in büyüklüğü diğer yıldızlarla karşılaştırıldığında nasıldır?", secenekler: ["Evrendeki en büyük yıldızdır", "Orta büyüklükte bir yıldızdır", "En küçük yıldızdır", "Yıldız değildir"], dogru: 1, ipucu: "Güneş'ten çok daha büyük yıldızlar da vardır." },
+            { soru: "Güneş'in diğer yıldızlardan daha büyük ve parlak görünmesinin sebebi nedir?", secenekler: ["En büyük yıldız olması", "Dünya'ya en yakın yıldız olması", "Sadece gündüz görünmesi", "Ateşten oluşması"], dogru: 1, ipucu: "Mesafe farkı." },
+            { soru: "Ay'ın yüzeyinde su ve canlı yaşamı var mıdır?", secenekler: ["Evet, okyanuslar vardır", "Hayır, bilinen bir canlı yaşamı ve sıvı su yoktur", "Sadece bitkiler yaşar", "Sadece balıklar yaşar"], dogru: 1, ipucu: "Su ve oksijen bulunmadığı için yaşam yoktur." },
+            { soru: "Ay'a gönderilen astronotların özel kıyafet giymesinin sebebi nedir?", secenekler: ["Şık görünmek için", "Oksijen sağlamak ve aşırı sıcak/soğuktan korunmak için", "Daha hızlı koşmak için", "Karanlıkta parlamak için"], dogru: 1, ipucu: "Ay'da hava yoktur." },
+            { soru: "İlk Dördün evresinden 3-4 gün sonra hangi ara evre görülür?", secenekler: ["Hilal", "Şişkin Ay", "Yeni Ay", "Son Dördün"], dogru: 1, ipucu: "Dolunaydan önceki ara evre." },
+            { soru: "Yeni Ay evresinden 3-4 gün sonra hangi ara evre görülür?", secenekler: ["Şişkin Ay", "Hilal", "Dolunay", "Son Dördün"], dogru: 1, ipucu: "İlk Dördünden önceki ara evre." },
+            { soru: "Ay'ın evrelerinin tekrarlanması hangi takvimin oluşturulmasında kullanılmıştır?", secenekler: ["Miladi Takvim", "Hicri (Ay) Takvim", "Saat", "Termometre"], dogru: 1, ipucu: "Ay'ın hareketlerini esas alan takvim." },
+            { soru: "Hicri takvimde bir yıl kaç gündür?", secenekler: ["365 gün", "354 gün", "300 gün", "400 gün"], dogru: 1, ipucu: "Miladi takvimden yaklaşık 11 gün kısadır." },
+            { soru: "Aşağıdakilerden hangisi Güneş'in özelliklerinden biri değildir?", secenekler: ["Isı ve ışık kaynağıdır", "Küre şeklindedir", "Katı bir yüzeyi vardır", "Kendi etrafında döner"], dogru: 2, ipucu: "Gaz yapısındadır." },
+            { soru: "Ay'ın şekli nasıldır?", secenekler: ["Daire (düz)", "Küre", "Hilal", "Yarım daire"], dogru: 1, ipucu: "Görünümü değişse de gerçek şekli hep küredir." },
+            { soru: "Güneş'ten yayılan ısı ve ışığın çok az bir kısmı Dünya'ya ulaşır. Buna rağmen bu enerji bizim için neden yeterlidir?", secenekler: ["Dünya çok küçük olduğu için", "Güneş'in enerjisi çok büyük olduğu için", "Ay yansıttığı için", "Bulutlar artırdığı için"], dogru: 1, ipucu: "Güneş devasa bir enerji üretir." },
+            { soru: "Ay'ın yüzeyini kaplayan ince toz tabakasına ne ad verilir?", secenekler: ["Kum", "Regolit (Ay tozu)", "Çamur", "Kül"], dogru: 1, ipucu: "Göktaşı çarpmalarıyla ufalanmış kayaç tozudur." },
+            { soru: "Ay'da gündüz vakti gökyüzü neden siyah görünür?", secenekler: ["Güneş olmadığı için", "Işığı dağıtacak bir atmosferi olmadığı için", "Bulutlar kapattığı için", "Ay döndüğü için"], dogru: 1, ipucu: "Dünya'da gökyüzünü mavi yapan atmosferdir." },
+            { soru: "Güneş lekelerinin hareketini inceleyen bir öğrenci Güneş hakkında neyi kanıtlar?", secenekler: ["Güneş'in soğuk olduğunu", "Güneş'in kendi ekseni etrafında döndüğünü", "Güneş'in katı olduğunu", "Güneş'in küçüldüğünü"], dogru: 1, ipucu: "Lekelerin yer değiştirmesi dönme hareketini gösterir." },
+            { soru: "Aşağıdaki hareketlerden hangisi en uzun sürede tamamlanır?", secenekler: ["Dünya'nın kendi etrafında dönmesi", "Ay'ın Dünya etrafında dolanması", "Dünya'nın Güneş etrafında dolanması", "Güneş'in kendi etrafında dönmesi"], dogru: 2, ipucu: "365 gün 6 saat sürer." },
+            { soru: "Aşağıdaki hareketlerden hangisi en kısa sürede tamamlanır?", secenekler: ["Dünya'nın kendi etrafında dönmesi", "Ay'ın Dünya etrafında dolanması", "Dünya'nın Güneş etrafında dolanması", "Güneş'in kendi etrafında dönmesi"], dogru: 0, ipucu: "Sadece 24 saat sürer." },
+            { soru: "Dolunay evresinden 1 hafta sonra hangi ana evre oluşur?", secenekler: ["Yeni Ay", "İlk Dördün", "Son Dördün", "Hilal"], dogru: 2, ipucu: "Sol tarafı aydınlık kalır." },
+            { soru: "Yeni Ay evresinden 1 hafta sonra hangi ana evre oluşur?", secenekler: ["Son Dördün", "İlk Dördün", "Dolunay", "Şişkin Ay"], dogru: 1, ipucu: "Sağ tarafı aydınlanır." },
+            { soru: "Güneş'in katmanları sıcaklığa göre sıralandığında en sıcak katmanı hangisidir?", secenekler: ["Işık küre", "Taç küre", "Çekirdek", "Renk küre"], dogru: 2, ipucu: "En içteki merkez katman." },
+            { soru: "Güneş'in gözle görülebilen katmanına ne ad verilir?", secenekler: ["Çekirdek", "Işık küre (Fotosfer)", "Manto", "Yer kabuğu"], dogru: 1, ipucu: "Işığını gördüğümüz yüzey katmanı." },
+            { soru: "Ay'ın farklı evrelerde görülmesinin sebebi aşağıdakilerden hangisidir?", secenekler: ["Ay'ın şeklinin değişmesi", "Ay'ın Güneş'ten aldığı ışığı farklı açılardan yansıtması", "Dünya'nın gölgesinin düşmesi", "Bulutların Ay'ı örtmesi"], dogru: 1, ipucu: "Konum değiştikçe aydınlanan kısım değişir." },
+            { soru: "Dünya'nın kendi ekseni etrafında dönmesi olmasaydı ne olurdu?", secenekler: ["Ay yok olurdu", "Dünya'nın bir yüzü sürekli gündüz, diğer yüzü sürekli gece olurdu", "Mevsimler değişmezdi", "Güneş sönerdi"], dogru: 1, ipucu: "Gece ve gündüz ardışık oluşmazdı." },
+            { soru: "Ay'ın yüzeyindeki kraterlerin isimleri genellikle kimlerden esinlenerek verilmiştir?", secenekler: ["Sporcular", "Bilim insanları ve filozoflar", "Şarkıcılar", "Çizgi film kahramanları"], dogru: 1, ipucu: "Ali Kuşçu ve Uluğ Bey'in de Ay'da krater adı vardır." },
+            { soru: "Aşağıdakilerden hangisi Güneş, Dünya ve Ay'ın ortak özelliğidir?", secenekler: ["Hepsinin ısı kaynağı olması", "Hepsinin şeklinin küreye benzemesi", "Hepsinin üzerinde yaşam olması", "Hepsinin atmosferinin kalın olması"], dogru: 1, ipucu: "Geometrik şekilleri benzerdir." },
+            { soru: "Bir ay içinde bazen iki kez Dolunay görülmesi durumuna halk arasında ne ad verilir?", secenekler: ["Kızıl Ay", "Mavi Ay", "Kara Ay", "Sarı Ay"], dogru: 1, ipucu: "Ana evre değildir, takvim olayıdır." },
+            { soru: "Ay'ın Dünya'ya en yakın olduğu konumda normalden biraz daha büyük ve parlak görünmesine ne denir?", secenekler: ["Süper Ay", "Yeni Ay", "Son Dördün", "Hilal"], dogru: 0, ipucu: "Yörünge elips olduğu için bazen yaklaşır." },
+            { soru: "Güneş'ten gelen zararlı ışınları süzerek Dünya'daki canlıları koruyan katman hangisidir?", secenekler: ["Taş küre", "Atmosfer (Ozon tabakası)", "Su küre", "Çekirdek"], dogru: 1, ipucu: "Dünya'yı saran hava tabakası." },
+            { soru: "Ay'da bir taşın serbest bırakıldığında yere düşmesinin sebebi nedir?", secenekler: ["Rüzgarın itmesi", "Ay'ın da bir yer çekimi kuvvetinin olması", "Taşın ağır olması", "Atmosfer basıncı"], dogru: 1, ipucu: "Dünya'dan az olsa da Ay'da kütle çekimi vardır." },
+            { soru: "Güneş sistemindeki gezegenler hangi gök cisminin etrafında dolanır?", secenekler: ["Ay", "Dünya", "Güneş", "Kutup Yıldızı"], dogru: 2, ipucu: "Sistemimizin merkezindeki yıldız." },
+            { soru: "5. Sınıf 1. Ünite'nin ana konusu hangi üç gök cisminin özelliklerini ve hareketlerini inceler?", secenekler: ["Mars, Jüpiter ve Satürn", "Güneş, Dünya ve Ay", "Yıldızlar, Galaksiler ve Karadelikler", "Venüs, Merkür ve Uranüs"], dogru: 1, ipucu: "Ünitenin başlığı." }
         ];
-
-        for(let i = 21; i <= 100; i++) {
-            unite1YuzSoruHavuzu.push({
-                soru: `1. Ünite Tekrar Sorusu #${i}: Güneş, Dünya ve Ay ile ilgili olarak aşağıdakilerden hangisi doğrudur?`,
-                secenekler: ["Güneş orta büyüklükte bir yıldızdır", "Ay kendi ışığını üretir", "Dünya Güneş'in uydusudur", "Ay Dünya'dan büyüktür"],
-                dogru: 0,
-                ipucu: "Güneş bir yıldızdır."
-            });
-        }
 
         let quizSorulari = [];
         let aktifSoru = 0;
@@ -608,7 +679,20 @@
             tumKartlariGizle();
             document.getElementById('quizKart').style.display = 'block';
             
-            quizSorulari = [...unite1YuzSoruHavuzu].sort(() => Math.random() - 0.5);
+            // Soruları ve her sorunun kendi seçeneklerini de karıştırarak doğru şıkkın yerini rastgele yap
+            quizSorulari = unite1YuzSoruHavuzu
+                .map(q => {
+                    const dogruMetin = q.secenekler[q.dogru];
+                    const karisikSecenekler = [...q.secenekler].sort(() => Math.random() - 0.5);
+                    return {
+                        soru: q.soru,
+                        secenekler: karisikSecenekler,
+                        dogru: karisikSecenekler.indexOf(dogruMetin),
+                        ipucu: q.ipucu
+                    };
+                })
+                .sort(() => Math.random() - 0.5);
+
             aktifSoru = 0;
             puan = 0;
             dogruSayisi = 0;
@@ -656,16 +740,17 @@
             if (timerInterval) clearInterval(timerInterval);
             ciftCevapAktif = false;
 
-            if (aktifSoru < 100) {
+            if (aktifSoru < quizSorulari.length) {
                 let q = quizSorulari[aktifSoru];
-                document.getElementById('quizSoruNo').innerText = `Soru: ${aktifSoru + 1} / 100`;
+                document.getElementById('quizSoruNo').innerText = `Soru: ${aktifSoru + 1} / ${quizSorulari.length}`;
                 document.getElementById('soruMetni').innerText = q.soru;
                 let alan = document.getElementById('seceneklerAlani');
                 alan.innerHTML = "";
                 
+                // Yanda A), B) veya sayı çıkmadan doğrudan temiz seçenek metni gösterilir
                 q.secenekler.forEach((secenek, index) => {
                     let btn = document.createElement('button');
-                    btn.innerText = `${String.fromCharCode(65 + index)}) ${secenek}`;
+                    btn.innerText = secenek;
                     btn.className = 'secenek-btn';
                     btn.id = `opt-${index}`;
                     btn.onclick = () => cevapVer(index);
@@ -758,28 +843,28 @@
             }
         }
 
-        // --- 1. ÜNİTE TESTİ (20 SORU) ---
+        // --- 1. ÜNİTE TESTİ (20 SORU - TEMİZ SEÇENEKLİ VE KARIŞIK ŞIKLI) ---
         const unite1TekliTest = [
-            { soru: "Güneş'in şekli hangi gök cismine benzer?", secenekler: ["A) Küre", "B) Silindir", "C) Kare", "D) Üçgen"], dogru: 0 },
-            { soru: "Güneş, Dünya'mıza en yakın nedir?", secenekler: ["A) Yıldız", "B) Gezegen", "C) Uydu", "D) Meteor"], dogru: 0 },
-            { soru: "Ay'ın Dünya'ya göre konumu sürekli değiştiği için ne gözlenir?", secenekler: ["A) Mevsimler", "B) Ay'ın Evreleri", "C) Gece ve Gündüz", "D) Yıllar"], dogru: 1 },
-            { soru: "Aşağıdakilerden hangisi Ay'ın ana evrelerinden biri değildir?", secenekler: ["A) Yeni Ay", "B) Mavi Ay", "C) Dolunay", "D) İlk Dördün"], dogru: 1 },
-            { soru: "Yeni ay ile ilk dördün arasında hangi ara evre görülür?", secenekler: ["A) Şişkin Ay", "B) Son Dördün", "C) Hilal", "D) Dolunay"], dogru: 2 },
-            { soru: "Güneş kendi etrafında hangi yöne doğru döner?", secenekler: ["A) Doğudan Batıya", "B) Batıdan Doğuya", "C) Kuzeyden Güneye", "D) Dönmez"], dogru: 1 },
-            { soru: "Dünya'nın kendi etrafındaki bir tam turu ne kadar sürer?", secenekler: ["A) 1 yıl", "B) 1 ay", "C) 1 gün (24 saat)", "D) 1 hafta"], dogru: 2 },
-            { soru: "Ay'ın yüzeyindeki çukurlara ne ad verilir?", secenekler: ["A) Krater", "B) Dağ", "C) Vadi", "D) Tepe"], dogru: 0 },
-            { soru: "Ay'da atmosferin durumu nasıldır?", secenekler: ["A) Çok kalındır", "B) Yok denecek kadar azdır", "C) Yağmurludur", "D) Bulutludur"], dogru: 1 },
-            { soru: "İlk dördün evresinden yaklaşık 1 hafta sonra hangi evre görülür?", secenekler: ["A) Yeni Ay", "B) Hilal", "C) Dolunay", "D) Son Dördün"], dogru: 2 },
-            { soru: "Güneş, Dünya ve Ay büyüklükleri karşılaştırıldığında en büyüğü hangisidir?", secenekler: ["A) Güneş", "B) Dünya", "C) Ay", "D) Hepsi eşittir"], dogru: 0 },
-            { soru: "Ay'ın ana evrelerinin tamamlanması süreci (bir döngü) ne kadardır?", secenekler: ["A) 24 saat", "B) 29,5 gün", "C) 1 yıl", "D) 7 gün"], dogru: 1 },
-            { soru: "Dünya'nın Güneş etrafında dolanması sonucunda ne oluşur?", secenekler: ["A) Gece ve gündüz", "B) Mevsimler", "C) Ay evreleri", "D) Rüzgar"], dogru: 1 },
-            { soru: "Aşağıdakilerden hangisi Ay'ın hareketlerinden biri değildir?", secenekler: ["A) Kendi etrafında dönme", "B) Dünya etrafında dolanma", "C) Güneş etrafında dolanma", "D) Dünya ile birlikte Güneş etrafında dolanma"], dogru: 2 },
-            { soru: "Son dördün evresinden sonra hangi ana evreye geçilir?", secenekler: ["A) Dolunay", "B) Yeni Ay", "C) İlk Dördün", "D) Şişkin Ay"], dogru: 1 },
-            { soru: "Güneş'in katmanları var mıdır? Güneş hangi yapıdadır?", secenekler: ["A) Katı taş", "B) Gaz bulutu", "C) Buz kütlesi", "D) Sıvı okyanus"], dogru: 1 },
-            { soru: "Ay kendi etrafındaki ve Dünya etrafındaki turunu yaklaşık ne kadarda tamamlar?", secenekler: ["A) 1 günde", "B) 27 gün 8 saatte", "C) 1 yılda", "D) 6 ayda"], dogru: 1 },
-            { soru: "Geceleri gökyüzünde Ay'ı parlak görmemizin sebebi nedir?", secenekler: ["A) Kendi ışığını üretmesi", "B) Güneş'ten aldığı ışığı yansıtması", "C) Yıldız olması", "D) Elektrik üretmesi"], dogru: 1 },
-            { soru: "Dünya'dan bakıldığında Ay'ın hep aynı yüzünün görülmesinin nedeni nedir?", secenekler: ["A) Dönme sürelerinin eşit olması", "B) Ay'ın hiç dönmemesi", "C) Dünya'nın dönmemesi", "D) Şeklinin yuvarlak olması"], dogru: 0 },
-            { soru: "Aşağıdakilerden hangisi gök cismi değildir?", secenekler: ["A) Yıldız", "B) Bulut", "C) Gezegen", "D) Uydu"], dogru: 1 }
+            { soru: "Güneş'in şekli hangi gök cismine benzer?", secenekler: ["Silindir", "Küre", "Kare", "Üçgen"], dogru: 1 },
+            { soru: "Güneş, Dünya'mıza en yakın nedir?", secenekler: ["Gezegen", "Uydu", "Yıldız", "Meteor"], dogru: 2 },
+            { soru: "Ay'ın Dünya'ya göre konumu sürekli değiştiği için ne gözlenir?", secenekler: ["Mevsimler", "Gece ve Gündüz", "Yıllar", "Ay'ın Evreleri"], dogru: 3 },
+            { soru: "Aşağıdakilerden hangisi Ay'ın ana evrelerinden biri değildir?", secenekler: ["Mavi Ay", "Yeni Ay", "Dolunay", "İlk Dördün"], dogru: 0 },
+            { soru: "Yeni ay ile ilk dördün arasında hangi ara evre görülür?", secenekler: ["Şişkin Ay", "Hilal", "Son Dördün", "Dolunay"], dogru: 1 },
+            { soru: "Güneş kendi etrafında hangi yöne doğru döner?", secenekler: ["Doğudan Batıya", "Kuzeyden Güneye", "Batıdan Doğuya", "Dönmez"], dogru: 2 },
+            { soru: "Dünya'nın kendi etrafındaki bir tam turu ne kadar sürer?", secenekler: ["1 yıl", "1 ay", "1 hafta", "1 gün (24 saat)"], dogru: 3 },
+            { soru: "Ay'ın yüzeyindeki çukurlara ne ad verilir?", secenekler: ["Krater", "Dağ", "Vadi", "Tepe"], dogru: 0 },
+            { soru: "Ay'da atmosferin durumu nasıldır?", secenekler: ["Çok kalındır", "Yok denecek kadar azdır", "Yağmurludur", "Bulutludur"], dogru: 1 },
+            { soru: "İlk dördün evresinden yaklaşık 1 hafta sonra hangi evre görülür?", secenekler: ["Yeni Ay", "Hilal", "Dolunay", "Son Dördün"], dogru: 2 },
+            { soru: "Güneş, Dünya ve Ay büyüklükleri karşılaştırıldığında en büyüğü hangisidir?", secenekler: ["Dünya", "Ay", "Hepsi eşittir", "Güneş"], dogru: 3 },
+            { soru: "Ay'ın ana evrelerinin tamamlanması süreci (bir döngü) ne kadardır?", secenekler: ["29,5 gün", "24 saat", "1 yıl", "7 gün"], dogru: 0 },
+            { soru: "Dünya'nın Güneş etrafında dolanması sonucunda ne oluşur?", secenekler: ["Gece ve gündüz", "Mevsimler", "Ay evreleri", "Rüzgar"], dogru: 1 },
+            { soru: "Aşağıdakilerden hangisi Ay'ın hareketlerinden biri değildir?", secenekler: ["Kendi etrafında dönme", "Dünya etrafında dolanma", "Güneş etrafında tek başına dolanma", "Dünya ile birlikte Güneş etrafında dolanma"], dogru: 2 },
+            { soru: "Son dördün evresinden sonra hangi ana evreye geçilir?", secenekler: ["Dolunay", "İlk Dördün", "Şişkin Ay", "Yeni Ay"], dogru: 3 },
+            { soru: "Güneş hangi yapıdadır?", secenekler: ["Gaz bulutu", "Katı taş", "Buz kütlesi", "Sıvı okyanus"], dogru: 0 },
+            { soru: "Ay kendi etrafındaki ve Dünya etrafındaki turunu yaklaşık ne kadarda tamamlar?", secenekler: ["1 günde", "27 gün 8 saatte", "1 yılda", "6 ayda"], dogru: 1 },
+            { soru: "Geceleri gökyüzünde Ay'ı parlak görmemizin sebebi nedir?", secenekler: ["Kendi ışığını üretmesi", "Yıldız olması", "Güneş'ten aldığı ışığı yansıtması", "Elektrik üretmesi"], dogru: 2 },
+            { soru: "Dünya'dan bakıldığında Ay'ın hep aynı yüzünün görülmesinin nedeni nedir?", secenekler: ["Ay'ın hiç dönmemesi", "Dünya'nın dönmemesi", "Şeklinin yuvarlak olması", "Dönme sürelerinin eşit olması"], dogru: 3 },
+            { soru: "Aşağıdakilerden hangisi gök cismi değildir?", secenekler: ["Bulut", "Yıldız", "Gezegen", "Uydu"], dogru: 0 }
         ];
 
         let uSoruIdx = 0;
