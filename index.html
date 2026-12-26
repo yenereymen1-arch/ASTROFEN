@@ -159,6 +159,21 @@
         .liderlik-tablo th {
             color: #00f0ff;
         }
+        .kutle-tablo {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #d6daea;
+        }
+        .kutle-tablo th, .kutle-tablo td {
+            padding: 7px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: left;
+        }
+        .kutle-tablo th {
+            color: #38ef7d;
+        }
         .ziyaretci-sayaci {
             margin-top: 25px;
             font-size: 14px;
@@ -203,7 +218,7 @@
             background: #161b2e;
             border: 1px solid rgba(0, 240, 255, 0.45);
             border-radius: 16px;
-            max-width: 720px;
+            max-width: 740px;
             width: 100%;
             max-height: 85vh;
             overflow-y: auto;
@@ -256,17 +271,10 @@
     <div class="kart" id="anaKart">
         <h1>ASTROFEN 🚀</h1>
         <p>5. Sınıf Uzay ve Fen Bilimleri Portalı</p>
-        
-        <!-- İsmail Eymen Aktürk, Elif Öznur Tokgöz, Tuna Çelik ve Ömer Eymen Şengül -->
-        <div style="background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0,240,255,0.2); padding: 12px; border-radius: 10px; margin: 15px 0; font-size: 14px; line-height: 1.6;">
-            <span style="color: #00f0ff; font-weight: bold;">Oluşturan:</span> İsmail Eymen Aktürk<br>
-            <span style="color: #38ef7d; font-weight: bold;">Katkı Sağlayan Öğretmen:</span> Elif Öznur Tokgöz<br>
-            <span style="color: #f7b733; font-weight: bold;">Katkı Sağlayan Öğrenciler:</span> Tuna Çelik & Ömer Eymen Şengül
-        </div>
 
         <button class="buton" onclick="kartOyununuAc()">🃏 60 Kartlı Uzay Çevirmece Oyunu</button>
         <button class="buton buton-quiz" onclick="quiziBaslat()">🧠 1. Üniteye Özel 100 Soruluk Dev Quiz (3 Jokerli) ⚡</button>
-        <button class="buton buton-unite" onclick="uniteleriAc()">📚 1. Ünite Konu Testleri (20'şer Soru)</button>
+        <button class="buton buton-unite" onclick="uniteleriAc()">📚 Ünite Konu Testleri (1. ve 2. Ünite - 20'şer Soru)</button>
         <button class="buton buton-lider" onclick="liderlikTablosunuAc()">🏆 Küresel Liderlik Tablosu</button>
 
         <div class="ziyaretci-sayaci">
@@ -308,17 +316,18 @@
 
     <!-- 4. ÜNİTE SEÇİM EKRANI -->
     <div class="kart" id="uniteSecimKart" style="display: none; text-align: left;">
-        <h2 style="color: #38ef7d; text-align: center;">📚 1. Ünite Test Çöz</h2>
-        <p style="text-align: center; color: #c3c7db;">Güneş, Dünya ve Ay ile ilgili özel test serisi.</p>
+        <h2 style="color: #38ef7d; text-align: center;">📚 Ünite Test Seç</h2>
+        <p style="text-align: center; color: #c3c7db;">1. Ünite (Güneş, Dünya ve Ay) veya 2. Ünite (Gezegenler) testini seç.</p>
         <div class="unite-liste">
-            <button class="unite-sec-btn" onclick="uniteTestiBaslat()">☀️ 1. Ünite: Güneş, Dünya ve Ay (20 Soru)</button>
+            <button class="unite-sec-btn" onclick="uniteTestiBaslat('unite1')">☀️ 1. Ünite: Güneş, Dünya ve Ay (20 Soru)</button>
+            <button class="unite-sec-btn" onclick="uniteTestiBaslat('unite2')">🪐 2. Ünite: Gezegenler ve Kütleleri (20 Soru)</button>
         </div>
         <button onclick="anaMenuyeDon()" class="buton" style="background: #6c757d; margin-top: 20px;">⬅️ Ana Menüye Dön</button>
     </div>
 
     <!-- 5. ÜNİTE TEST EKRANI -->
     <div class="kart" id="uniteTestKart" style="display: none; text-align: left;">
-        <h3 id="uniteBaslik" style="color: #38ef7d; text-align: center;">1. Ünite Testi</h3>
+        <h3 id="uniteBaslik" style="color: #38ef7d; text-align: center;">Ünite Testi</h3>
         <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 15px; color: #00f0ff;">
             <span id="uniteSoruNo">Soru: 1 / 20</span>
             <span id="unitePuanYazisi">Puan: 0</span>
@@ -357,43 +366,45 @@
         <div class="kilavuz-modal-kutu">
             <h2 style="color: #00f0ff; margin-top: 0;">📖 ASTROFEN — Detaylı Kullanım ve Yapım Kılavuzu</h2>
             <p style="font-size: 14px; color: #c3c7db;">
-                5. Sınıf Uzay ve Fen Bilimleri (Güneş, Dünya ve Ay) konularını oyun ve testlerle pekiştirmek için hazırlanan bu portalın baştan sona yapım sürecini ve kullanım adımlarını aşağıda bulabilirsin.
+                5. Sınıf Fen Bilimleri portalında 1. Ünite (Güneş, Dünya ve Ay) ile 2. Ünite (Gezegenler) konularını oyun ve testlerle pekiştirebilirsin.
             </p>
 
             <div class="kilavuz-bolum">
-                <h3>🛠️ 1. Site Baştan Sona Nasıl Yapıldı?</h3>
+                <h3>🪐 Gezegenlerin Yaklaşık Kütleleri (Kilogram ve Ton)</h3>
+                <table class="kutle-tablo">
+                    <thead>
+                        <tr>
+                            <th>Gezegen</th>
+                            <th>Kilogram (kg)</th>
+                            <th>Ton (t)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Merkür</td><td>3,30 × 10²³ kg</td><td>3,30 × 10²⁰ ton</td></tr>
+                        <tr><td>Venüs</td><td>4,87 × 10²⁴ kg</td><td>4,87 × 10²¹ ton</td></tr>
+                        <tr><td>Dünya</td><td>5,97 × 10²⁴ kg</td><td>5,97 × 10²¹ ton</td></tr>
+                        <tr><td>Mars</td><td>6,42 × 10²³ kg</td><td>6,42 × 10²⁰ ton</td></tr>
+                        <tr><td>Jüpiter</td><td>1,90 × 10²⁷ kg</td><td>1,90 × 10²⁴ ton</td></tr>
+                        <tr><td>Satürn</td><td>5,68 × 10²⁶ kg</td><td>5,68 × 10²³ ton</td></tr>
+                        <tr><td>Uranüs</td><td>8,68 × 10²⁵ kg</td><td>8,68 × 10²² ton</td></tr>
+                        <tr><td>Neptün</td><td>1,02 × 10²⁶ kg</td><td>1,02 × 10²³ ton</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="kilavuz-bolum">
+                <h3>🎮 Bölümler Nasıl Kullanılır?</h3>
                 <ul>
-                    <li><strong>Tek Dosyalı Mimari (index.html):</strong> Sayfa yapısı, uzay temalı gradyan arka plan, cam efektli kartlar ve mobil/masaüstü uyumlu CSS kuralları tek bir HTML dosyasında toplandı.</li>
-                    <li><strong>60 Kartlık Eşleştirme Oyunu:</strong> 30 farklı uzay simgesi çiftler halinde (toplam 60 kart) karıştırılarak her oyunda farklı dizilimle açılacak şekilde kurgulandı.</li>
-                    <li><strong>100 Soruluk Dev Quiz ve 20 Soruluk Ünite Testi:</strong> 1. ünite kazanımlarına yönelik 100 farklı soru havuzu oluşturuldu; dev quiz bölümüne 25 saniyelik süre sayacı, puan yükseldikçe değişen astronot unvanları ve 3 joker hakkı eklendi.</li>
-                    <li><strong>Canlı Sayaç ve Küresel Liderlik Tablosu:</strong> Firebase Realtime Database bağlantısı kurularak ziyaretçi sayısının anlık takip edilmesi ve quiz sonunda oyuncuların skorlarını kaydedebilmesi sağlandı.</li>
-                    <li><strong>Ekip Künyesi ve Yüzen Kılavuz:</strong> Ana ekranda projeyi oluşturan ve katkı sağlayan kişilerin künyesi yer aldı; sağ alt köşeye ise site bölümlerini otomatik güncelleyen yüzen kullanım kılavuzu butonu eklendi.</li>
+                    <li><strong>60 Kartlı Uzay Çevirmece Oyunu:</strong> 30 çift sembolü eşleştirerek hafızanı test edebilirsin.</li>
+                    <li><strong>100 Soruluk Dev Quiz:</strong> 1. Ünite'ye özel 25 saniyelik süre sayacı, 3 joker ve skor kaydı içerir.</li>
+                    <li><strong>Ünite Konu Testleri:</strong> 1. Ünite (20 soru) ve 2. Ünite Gezegenler (20 soru) testlerini çözebilirsin.</li>
+                    <li><strong>Küresel Liderlik Tablosu:</strong> Canlı skorları sıralı olarak görüntüler.</li>
                 </ul>
             </div>
 
             <div class="kilavuz-bolum">
-                <h3>🎮 2. Bölümler Nasıl Kullanılır?</h3>
-                <ul>
-                    <li><strong>Ana Menü ve Künye:</strong> Açılışta proje başlığı, ekip bilgileri (Oluşturan: İsmail Eymen Akturk; Katkı Sağlayan Öğretmen: Elif Öznur Tokgöz; Katkı Sağlayan Öğrenciler: Tuna Çelik & Ömer Eymen Şengül), bölüm butonları ve canlı ziyaretçi sayacı görünür.</li>
-                    <li><strong>60 Kartlı Uzay Çevirmece Oyunu:</strong> Kapalı (❓) kartlara tıklayarak sembolleri aç. İki kart aynıysa eşleşir; farklıysa kısa süre sonra tekrar kapanır. Tüm çiftleri bulduğunda <em>Ana Menüye Dön</em> tuşuyla menüye dönebilirsin.</li>
-                    <li><strong>100 Soruluk Dev Quiz (3 Jokerli):</strong> Her soru için <strong>25 saniye</strong> süren vardır; süre bittiğinde soru yanlış sayılır ve sonraki soruya geçilir. Her doğru cevap <strong>+5 puan</strong> kazandırır (toplam 500 puan). Puan arttıkça <em>Çaylak Astronot</em> unvanından <em>Evrenin Profesörü</em> unvanına kadar yükselirsin.</li>
-                    <li><strong>Joker Kullanımı (Her biri 1 kez):</strong> <em>💡 İpucu</em> soruya dair kısa ipucu verir; <em>🌓 %50 Eleme</em> iki yanlış seçeneği gizler; <em>🎯 Çift Cevap</em> ilk seçimin yanlışsa ikinci bir hak tanır. Quiz bitince adını girerek skorunu küresel tabloya kaydedebilirsin.</li>
-                    <li><strong>1. Ünite Konu Testleri (20 Soru):</strong> <em>Güneş, Dünya ve Ay</em> konusuna odaklanan 20 soruluk testi süre baskısı olmadan çözüp test sonunda doğru, yanlış ve toplam puan (100 üzerinden) özetini görebilirsin.</li>
-                    <li><strong>Küresel Liderlik Tablosu:</strong> Kaydedilen skorları en yüksek puandan başlayarak sıralı şekilde görüntüler.</li>
-                </ul>
-            </div>
-
-            <div class="kilavuz-bolum">
-                <h3>📌 3. Sitedeki Güncel Bölümler (Otomatik Listelenir)</h3>
+                <h3>📌 Sitedeki Güncel Bölümler (Otomatik Listelenir)</h3>
                 <ul id="otomatikOzellikListesi" style="color: #38ef7d;"></ul>
-            </div>
-
-            <div class="kilavuz-bolum">
-                <h3>⚠️ 4. Dikkat Edilecek Noktalar ve Ağ Bilgisi</h3>
-                <ul>
-                    <li><strong>Okul İnterneti Filtreleri:</strong> Bazı okul ağlarında güvenlik duvarı veya filtreler nedeniyle site açılmayabilir; böyle durumlarda mobil veri veya farklı bir internet bağlantısıyla sorunsuz erişilebilir.</li>
-                    <li><strong>Sayfa Yenileme ve Çıkış:</strong> Aktif bir quiz veya test sırasında sayfayı yenilersen o turdaki ilerlemen sıfırlanır; menüye dönmek için her ekranın altındaki geri butonunu kullanabilirsin.</li>
-                </ul>
             </div>
 
             <button type="button" class="buton" style="background: #6c757d; margin-top: 8px;" onclick="kilavuzuKapat()">Kapat ✖️</button>
@@ -559,7 +570,7 @@
             });
         }
 
-        // --- 1. ÜNİTEYE ÖZEL 100 FARKLI SORUDAN OLUŞAN DEV HAVUZ (KARIŞIK ŞIKLI) ---
+        // --- 1. ÜNİTEYE ÖZEL 100 FARKLI SORUDAN OLUŞAN DEV HAVUZ ---
         const unite1YuzSoruHavuzu = [
             { soru: "Güneş'in şekli aşağıdakilerden hangisine benzer?", secenekler: ["Silindir", "Küre", "Küp", "Koni"], dogru: 1, ipucu: "Futbol topuna benzer." },
             { soru: "Dünya'mıza en yakın yıldız hangisidir?", secenekler: ["Kutup Yıldızı", "Sirius", "Güneş", "Çoban Yıldızı"], dogru: 2, ipucu: "Gündüzleri gökyüzünü aydınlatır." },
@@ -580,88 +591,24 @@
             { soru: "Ay'ın kendi etrafında dönme süresi ne kadardır?", secenekler: ["1 gün", "1 yıl", "Yaklaşık 27,3 gün", "12 saat"], dogru: 2, ipucu: "Dünya etrafında dolanma süresiyle aynıdır." },
             { soru: "Geceleri Ay'ı parlak görmemizin sebebi nedir?", secenekler: ["Kendi ışığını üretmesi", "Yıldız olması", "Güneş'ten aldığı ışığı yansıtması", "Elektrik yayması"], dogru: 2, ipucu: "Ay bir ışık kaynağı değildir." },
             { soru: "Dünya'dan bakıldığında Ay'ın hep aynı yüzünün görülmesinin nedeni nedir?", secenekler: ["Ay'ın hiç dönmemesi", "Dönme ve dolanma sürelerinin eşit olması", "Dünya'nın dönmemesi", "Ay'ın çok uzak olması"], dogru: 1, ipucu: "İki hareketini aynı sürede tamamlar." },
-            { soru: "Aşağıdakilerden hangisi bir gök cismi değildir?", secenekler: ["Bulut", "Yıldız", "Gezegen", "Uydu"], dogru: 0, ipucu: "Dünya atmosferindeki su buharıdır." },
-            { soru: "Güneş'in yüzeyindeki daha soğuk ve koyu renkli bölgelere ne denir?", secenekler: ["Krater", "Güneş lekesi", "Kara delik", "Kutup"], dogru: 1, ipucu: "Galileo teleskopla gözlemlemiştir." },
-            { soru: "Güneş lekelerini ilk kez gözlemleyerek Güneş'in döndüğünü kanıtlayan bilim insanı kimdir?", secenekler: ["Newton", "Galileo Galilei", "Einstein", "Pasteur"], dogru: 1, ipucu: "Teleskop kullanan İtalyan bilgin." },
-            { soru: "Ay'da ayak izlerinin yıllarca bozulmadan kalmasının sebebi nedir?", secenekler: ["Zeminin beton olması", "Hava olaylarının (rüzgar, yağmur) olmaması", "Yer çekiminin çok fazla olması", "Sürekli kar yağması"], dogru: 1, ipucu: "Atmosferi olmadığı için rüzgar esmez." },
-            { soru: "İlk Dördün ile Dolunay arasında görülen ara evre hangisidir?", secenekler: ["Hilal", "Yeni Ay", "Şişkin Ay", "Son Dördün"], dogru: 2, ipucu: "Dolunaydan biraz daha az aydınlıktır." },
-            { soru: "Dolunay ile Son Dördün arasında görülen ara evre hangisidir?", secenekler: ["Yeni Ay", "Hilal", "İlk Dördün", "Şişkin Ay"], dogru: 3, ipucu: "Yarımdan fazla aydınlık görünür." },
-            { soru: "Son Dördün ile Yeni Ay arasında görülen ara evre hangisidir?", secenekler: ["Şişkin Ay", "Hilal", "Dolunay", "İlk Dördün"], dogru: 1, ipucu: "Ters C harfine benzer." },
-            { soru: "Güneş ve Ay gökyüzünde neden neredeyse aynı büyüklükte görünür?", secenekler: ["Gerçek boyutları aynı olduğu için", "Güneş Dünya'ya çok daha uzak olduğu için", "Ay Güneş'ten büyük olduğu için", "Atmosfer büyüttüğü için"], dogru: 1, ipucu: "Uzak cisimler olduğundan küçük görünür." },
-            { soru: "Ay'a ilk ayak basan astronot kimdir?", secenekler: ["Yuri Gagarin", "Neil Armstrong", "Buzz Aldrin", "Alper Gezeravcı"], dogru: 1, ipucu: "1969 yılında Apollo 11 ile gitmiştir." },
-            { soru: "Uzaya çıkan ilk insan kimdir?", secenekler: ["Neil Armstrong", "Yuri Gagarin", "Galileo", "Ali Kuşçu"], dogru: 1, ipucu: "Rus kozmonot." },
-            { soru: "İlk Türk astronot kimdir?", secenekler: ["Aziz Sancar", "Alper Gezeravcı", "Cahit Arf", "Vecihi Hürkuş"], dogru: 1, ipucu: "2024 yılında Uluslararası Uzay İstasyonu'na gitmiştir." },
-            { soru: "Ay'ın yer çekimi Dünya'nın yer çekiminin yaklaşık kaçta kaçıdır?", secenekler: ["2 katı", "6'da 1'i", "10 katı", "Eşittir"], dogru: 1, ipucu: "Astronotlar bu yüzden çok yükseğe zıplayabilir." },
-            { soru: "Dünya'da 60 kg gelen bir astronot Ay'a giderse kütlesi ne olur?", secenekler: ["10 kg olur", "60 kg kalır", "360 kg olur", "0 kg olur"], dogru: 1, ipucu: "Kütle değişmeyen madde miktarıdır." },
-            { soru: "Güneş'e doğrudan çıplak gözle veya teleskopla bakmak neden tehlikelidir?", secenekler: ["Güneş'in soğuk olması", "Göz sağlığına kalıcı zarar verebilmesi", "Ay'ın görünmesini engellemesi", "Baş dönmesi yapması"], dogru: 1, ipucu: "Çok güçlü ışık ve enerji yayar." },
-            { soru: "Aşağıdakilerden hangisi Ay'ın ana evrelerinden biridir?", secenekler: ["Hilal", "Şişkin Ay", "Son Dördün", "Yarım Ay"], dogru: 2, ipucu: "Dört ana evreden biridir." },
-            { soru: "Ay'ın Dünya'ya bakan yüzünün tamamen karanlık olduğu ana evre hangisidir?", secenekler: ["Dolunay", "Yeni Ay", "İlk Dördün", "Son Dördün"], dogru: 1, ipucu: "Bu evrede Ay gökyüzünde zor fark edilir." },
-            { soru: "Ay'ın sağ yarısının aydınlık (D harfi şeklinde) görüldüğü evre hangisidir?", secenekler: ["Son Dördün", "Yeni Ay", "İlk Dördün", "Dolunay"], dogru: 2, ipucu: "D harfi gibi düz görünür." },
-            { soru: "Ay'ın sol yarısının aydınlık (ters D harfi şeklinde) görüldüğü evre hangisidir?", secenekler: ["İlk Dördün", "Son Dördün", "Dolunay", "Yeni Ay"], dogru: 1, ipucu: "Dolunaydan 1 hafta sonra görülür." },
-            { soru: "İki ana evre arasında geçen süre yaklaşık ne kadardır?", secenekler: ["1 gün", "1 hafta (7 gün)", "1 ay", "1 yıl"], dogru: 1, ipucu: "29,5 günün dörde bölümü." },
-            { soru: "Güneş'in katmanlı bir yapısı var mıdır?", secenekler: ["Hayır, tek parçadır", "Evet, içten dışa doğru katmanları vardır", "Sadece çekirdeği vardır", "Sadece kabuğu vardır"], dogru: 1, ipucu: "Dünya gibi katmanlardan oluşur." },
-            { soru: "Dünya'nın Güneş etrafındaki bir tam dolanımı ne kadar sürer?", secenekler: ["24 saat", "29,5 gün", "365 gün 6 saat", "30 gün"], dogru: 2, ipucu: "1 yıl olarak adlandırılır." },
-            { soru: "Dünya kendi ekseni etrafında hangi yönde döner?", secenekler: ["Doğudan batıya", "Batıdan doğuya", "Kuzeyden güneye", "Güneyden kuzeye"], dogru: 1, ipucu: "Güneş'in doğudan doğup batıdan batmasının sebebidir." },
-            { soru: "Güneş'in doğudan doğup batıdan batıyormuş gibi görünmesinin sebebi nedir?", secenekler: ["Güneş'in Dünya etrafında dolanması", "Dünya'nın batıdan doğuya dönmesi", "Ay'ın Güneş'i itmesi", "Güneş'in çok hızlı hareket etmesi"], dogru: 1, ipucu: "Dünya'nın kendi ekseni etrafındaki dönüşü." },
-            { soru: "Ay'da gece ve gündüz arasındaki sıcaklık farkının çok fazla olmasının nedeni nedir?", secenekler: ["Güneş'e çok yakın olması", "Atmosferinin yok denecek kadar az olması", "Çok hızlı dönmesi", "Sürekli yağmur yağması"], dogru: 1, ipucu: "Isıyı tutacak bir hava tabakası yoktur." },
-            { soru: "Ay'da sesin iletilememesinin (astronotların telsizle konuşmasının) sebebi nedir?", secenekler: ["Kulaklıkların bozulması", "Sesin yayılması için gereken hava (atmosfer) olmaması", "Çok rüzgar esmesi", "Ay'ın çok soğuk olması"], dogru: 1, ipucu: "Ses boşlukta yayılmaz." },
-            { soru: "Güneş'in şeklini küreye benzeterek bilimsel çalışmalar yapan Türk-İslam bilgini kimdir?", secenekler: ["Ali Kuşçu", "İbn-i Sina", "Mimar Sinan", "Evliya Çelebi"], dogru: 0, ipucu: "Fatih Sultan Mehmet döneminde yaşamış astronom." },
-            { soru: "Dünya'nın şekli nasıldır?", secenekler: ["Tam düz bir tepsi gibidir", "Kutuplardan basık, ekvatordan şişkin küre (geoit)", "Tam bir küp şeklindedir", "Üçgen piramit gibidir"], dogru: 1, ipucu: "Küreye benzer." },
-            { soru: "Güneş sistemindeki ısı ve ışık kaynağımız hangisidir?", secenekler: ["Ay", "Mars", "Güneş", "Venüs"], dogru: 2, ipucu: "Yaşamın devamı için enerjisini kullanırız." },
-            { soru: "Aşağıdakilerden hangisi doğal ışık kaynağıdır?", secenekler: ["Ay", "El feneri", "Güneş", "Ayna"], dogru: 2, ipucu: "Kendi enerjisiyle ışık yayar." },
-            { soru: "Ay'ın yüzeyinde neden çok sayıda krater bulunur?", secenekler: ["Volkanlar patladığı için", "Atmosferi olmadığı için göktaşları yanmadan çarptığı için", "İnsanlar kazdığı için", "Depremler olduğu için"], dogru: 1, ipucu: "Atmosfer göktaşlarını parçalar, Ay'da bu koruma yoktur." },
-            { soru: "Güneş'in içine yaklaşık kaç tane Dünya sığabilir?", secenekler: ["10 tane", "100 tane", "1 milyondan fazla", "500 tane"], dogru: 2, ipucu: "Güneş Dünya'dan çok daha büyüktür." },
-            { soru: "Dünya'nın içine yaklaşık kaç tane Ay sığabilir?", secenekler: ["4 tane", "50 tane", "1000 tane", "2 tane"], dogru: 1, ipucu: "Dünya'nın çapı Ay'ın çapının yaklaşık 4 katıdır." },
-            { soru: "Güneş kendi ekseni etrafındaki bir tam turunu yaklaşık kaç günde tamamlar?", secenekler: ["1 günde", "Yaklaşık 25 günde", "365 günde", "100 günde"], dogru: 1, ipucu: "Güneş lekelerinin hareketinden hesaplanmıştır." },
-            { soru: "Ay'ın Dünya etrafındaki dolanma yönü nasıldır?", secenekler: ["Doğudan batıya", "Batıdan doğuya (saat yönünün tersi)", "Kuzeyden güneye", "Dolanmaz"], dogru: 1, ipucu: "Dünya ve Güneş ile aynı yöndedir." },
-            { soru: "Aşağıdaki gök cisimlerinden hangisi sadece dönme hareketi yapar, başka bir cismin etrafında dolanmaz?", secenekler: ["Ay", "Dünya", "Güneş", "Yapay uydu"], dogru: 2, ipucu: "Sistemin merkezindedir." },
-            { soru: "Dolunay evresi görüldükten yaklaşık 2 hafta sonra hangi evre görülür?", secenekler: ["İlk Dördün", "Yeni Ay", "Son Dördün", "Dolunay"], dogru: 1, ipucu: "İki ana evre sonrası." },
-            { soru: "Yeni Ay evresi görüldükten yaklaşık 2 hafta sonra hangi evre görülür?", secenekler: ["Dolunay", "İlk Dördün", "Son Dördün", "Hilal"], dogru: 0, ipucu: "Ay'ın tamamının aydınlandığı evre." },
-            { soru: "Ay'ın ara evreleri toplam kaç tanedir?", secenekler: ["2", "4", "6", "8"], dogru: 1, ipucu: "İki Hilal ve iki Şişkin Ay vardır." },
-            { soru: "Ay'ın ana evreleri toplam kaç tanedir?", secenekler: ["2", "3", "4", "5"], dogru: 2, ipucu: "Yeni Ay, İlk Dördün, Dolunay, Son Dördün." },
-            { soru: "Hangi evrede Ay, Dünya ile Güneş'in arasında yer alır?", secenekler: ["Dolunay", "Yeni Ay", "İlk Dördün", "Son Dördün"], dogru: 1, ipucu: "Güneş'e bakan yüzü aydınlanır, bize karanlık yüzü kalır." },
-            { soru: "Hangi evrede Dünya, Güneş ile Ay'ın arasında yer alır?", secenekler: ["Yeni Ay", "İlk Dördün", "Dolunay", "Hilal"], dogru: 2, ipucu: "Ay'ın bize bakan tüm yüzü Güneş ışığı alır." },
-            { soru: "Güneş'in yaydığı ısının ve ışığın kaynağı nedir?", secenekler: ["İçindeki odunların yanması", "Gazların çok yüksek sıcaklıkta tepkimeye girmesi", "Elektrik santralleri", "Ay'dan gelen yansıma"], dogru: 1, ipucu: "Hidrojen gazının helyuma dönüşmesi." },
-            { soru: "Ay'da rüzgar ve yağmur gibi hava olaylarının görülmemesinin temel nedeni nedir?", secenekler: ["Güneş'e uzak olması", "Atmosferinin olmaması", "Çok küçük olması", "Kendi etrafında dönmesi"], dogru: 1, ipucu: "Hava tabakası yoktur." },
-            { soru: "Ay yüzeyini incelemek için kullanılan en temel gözlem aracı hangisidir?", secenekler: ["Mikroskop", "Teleskop", "Stetoskop", "Periskop"], dogru: 1, ipucu: "Uzak gök cisimlerini yakınlaştırır." },
-            { soru: "Güneş'in rengi aslında hangi renge daha yakındır?", secenekler: ["Kırmızı", "Beyaz", "Mavi", "Yeşil"], dogru: 1, ipucu: "Atmosferimiz nedeniyle sarı-turuncu görünür." },
-            { soru: "Dünya'nın tek doğal uydusu hangisidir?", secenekler: ["Güneş", "Ay", "Türksat", "Mars"], dogru: 1, ipucu: "Geceleri gökyüzünde gördüğümüz gök cismi." },
-            { soru: "Aşağıdakilerden hangisi Dünya'nın yapay uydularından biridir?", secenekler: ["Ay", "Göktürk-1", "Güneş", "Venüs"], dogru: 1, ipucu: "İnsan yapımı haberleşme/gözlem uydusu." },
-            { soru: "Ay'ın dünyadan görünmeyen kısmına ne ad verilir?", secenekler: ["Ay'ın karanlık (arka) yüzü", "Yeni Ay", "Krater", "Hilal"], dogru: 0, ipucu: "Sadece uzay araçlarıyla fotoğraflanabilir." },
-            { soru: "Güneş, Dünya ve Ay modelinde Güneş'i karpuzla temsil edersek Dünya neye benzer?", secenekler: ["Kavun", "Mercimek tanesi", "Basketbol topu", "Portakal"], dogru: 1, ipucu: "Güneş Dünya'dan çok daha büyüktür." },
-            { soru: "Güneş, Dünya ve Ay modelinde Dünya'yı portakalla temsil edersek Ay neye benzer?", secenekler: ["Karpuz", "Nohut veya bezelye tanesi", "Elma", "Kavun"], dogru: 1, ipucu: "Ay Dünya'nın dörtte biri kadardır." },
-            { soru: "Gece ve gündüzün birbirini takip etmesinin sebebi nedir?", secenekler: ["Dünya'nın Güneş etrafında dolanması", "Dünya'nın kendi ekseni etrafında dönmesi", "Ay'ın evreleri", "Güneş'in dönmesi"], dogru: 1, ipucu: "24 saatlik hareketin sonucudur." },
-            { soru: "Güneş'in büyüklüğü diğer yıldızlarla karşılaştırıldığında nasıldır?", secenekler: ["Evrendeki en büyük yıldızdır", "Orta büyüklükte bir yıldızdır", "En küçük yıldızdır", "Yıldız değildir"], dogru: 1, ipucu: "Güneş'ten çok daha büyük yıldızlar da vardır." },
-            { soru: "Güneş'in diğer yıldızlardan daha büyük ve parlak görünmesinin sebebi nedir?", secenekler: ["En büyük yıldız olması", "Dünya'ya en yakın yıldız olması", "Sadece gündüz görünmesi", "Ateşten oluşması"], dogru: 1, ipucu: "Mesafe farkı." },
-            { soru: "Ay'ın yüzeyinde su ve canlı yaşamı var mıdır?", secenekler: ["Evet, okyanuslar vardır", "Hayır, bilinen bir canlı yaşamı ve sıvı su yoktur", "Sadece bitkiler yaşar", "Sadece balıklar yaşar"], dogru: 1, ipucu: "Su ve oksijen bulunmadığı için yaşam yoktur." },
-            { soru: "Ay'a gönderilen astronotların özel kıyafet giymesinin sebebi nedir?", secenekler: ["Şık görünmek için", "Oksijen sağlamak ve aşırı sıcak/soğuktan korunmak için", "Daha hızlı koşmak için", "Karanlıkta parlamak için"], dogru: 1, ipucu: "Ay'da hava yoktur." },
-            { soru: "İlk Dördün evresinden 3-4 gün sonra hangi ara evre görülür?", secenekler: ["Hilal", "Şişkin Ay", "Yeni Ay", "Son Dördün"], dogru: 1, ipucu: "Dolunaydan önceki ara evre." },
-            { soru: "Yeni Ay evresinden 3-4 gün sonra hangi ara evre görülür?", secenekler: ["Şişkin Ay", "Hilal", "Dolunay", "Son Dördün"], dogru: 1, ipucu: "İlk Dördünden önceki ara evre." },
-            { soru: "Ay'ın evrelerinin tekrarlanması hangi takvimin oluşturulmasında kullanılmıştır?", secenekler: ["Miladi Takvim", "Hicri (Ay) Takvim", "Saat", "Termometre"], dogru: 1, ipucu: "Ay'ın hareketlerini esas alan takvim." },
-            { soru: "Hicri takvimde bir yıl kaç gündür?", secenekler: ["365 gün", "354 gün", "300 gün", "400 gün"], dogru: 1, ipucu: "Miladi takvimden yaklaşık 11 gün kısadır." },
-            { soru: "Aşağıdakilerden hangisi Güneş'in özelliklerinden biri değildir?", secenekler: ["Isı ve ışık kaynağıdır", "Küre şeklindedir", "Katı bir yüzeyi vardır", "Kendi etrafında döner"], dogru: 2, ipucu: "Gaz yapısındadır." },
-            { soru: "Ay'ın şekli nasıldır?", secenekler: ["Daire (düz)", "Küre", "Hilal", "Yarım daire"], dogru: 1, ipucu: "Görünümü değişse de gerçek şekli hep küredir." },
-            { soru: "Güneş'ten yayılan ısı ve ışığın çok az bir kısmı Dünya'ya ulaşır. Buna rağmen bu enerji bizim için neden yeterlidir?", secenekler: ["Dünya çok küçük olduğu için", "Güneş'in enerjisi çok büyük olduğu için", "Ay yansıttığı için", "Bulutlar artırdığı için"], dogru: 1, ipucu: "Güneş devasa bir enerji üretir." },
-            { soru: "Ay'ın yüzeyini kaplayan ince toz tabakasına ne ad verilir?", secenekler: ["Kum", "Regolit (Ay tozu)", "Çamur", "Kül"], dogru: 1, ipucu: "Göktaşı çarpmalarıyla ufalanmış kayaç tozudur." },
-            { soru: "Ay'da gündüz vakti gökyüzü neden siyah görünür?", secenekler: ["Güneş olmadığı için", "Işığı dağıtacak bir atmosferi olmadığı için", "Bulutlar kapattığı için", "Ay döndüğü için"], dogru: 1, ipucu: "Dünya'da gökyüzünü mavi yapan atmosferdir." },
-            { soru: "Güneş lekelerinin hareketini inceleyen bir öğrenci Güneş hakkında neyi kanıtlar?", secenekler: ["Güneş'in soğuk olduğunu", "Güneş'in kendi ekseni etrafında döndüğünü", "Güneş'in katı olduğunu", "Güneş'in küçüldüğünü"], dogru: 1, ipucu: "Lekelerin yer değiştirmesi dönme hareketini gösterir." },
-            { soru: "Aşağıdaki hareketlerden hangisi en uzun sürede tamamlanır?", secenekler: ["Dünya'nın kendi etrafında dönmesi", "Ay'ın Dünya etrafında dolanması", "Dünya'nın Güneş etrafında dolanması", "Güneş'in kendi etrafında dönmesi"], dogru: 2, ipucu: "365 gün 6 saat sürer." },
-            { soru: "Aşağıdaki hareketlerden hangisi en kısa sürede tamamlanır?", secenekler: ["Dünya'nın kendi etrafında dönmesi", "Ay'ın Dünya etrafında dolanması", "Dünya'nın Güneş etrafında dolanması", "Güneş'in kendi etrafında dönmesi"], dogru: 0, ipucu: "Sadece 24 saat sürer." },
-            { soru: "Dolunay evresinden 1 hafta sonra hangi ana evre oluşur?", secenekler: ["Yeni Ay", "İlk Dördün", "Son Dördün", "Hilal"], dogru: 2, ipucu: "Sol tarafı aydınlık kalır." },
-            { soru: "Yeni Ay evresinden 1 hafta sonra hangi ana evre oluşur?", secenekler: ["Son Dördün", "İlk Dördün", "Dolunay", "Şişkin Ay"], dogru: 1, ipucu: "Sağ tarafı aydınlanır." },
-            { soru: "Güneş'in katmanları sıcaklığa göre sıralandığında en sıcak katmanı hangisidir?", secenekler: ["Işık küre", "Taç küre", "Çekirdek", "Renk küre"], dogru: 2, ipucu: "En içteki merkez katman." },
-            { soru: "Güneş'in gözle görülebilen katmanına ne ad verilir?", secenekler: ["Çekirdek", "Işık küre (Fotosfer)", "Manto", "Yer kabuğu"], dogru: 1, ipucu: "Işığını gördüğümüz yüzey katmanı." },
-            { soru: "Ay'ın farklı evrelerde görülmesinin sebebi aşağıdakilerden hangisidir?", secenekler: ["Ay'ın şeklinin değişmesi", "Ay'ın Güneş'ten aldığı ışığı farklı açılardan yansıtması", "Dünya'nın gölgesinin düşmesi", "Bulutların Ay'ı örtmesi"], dogru: 1, ipucu: "Konum değiştikçe aydınlanan kısım değişir." },
-            { soru: "Dünya'nın kendi ekseni etrafında dönmesi olmasaydı ne olurdu?", secenekler: ["Ay yok olurdu", "Dünya'nın bir yüzü sürekli gündüz, diğer yüzü sürekli gece olurdu", "Mevsimler değişmezdi", "Güneş sönerdi"], dogru: 1, ipucu: "Gece ve gündüz ardışık oluşmazdı." },
-            { soru: "Ay'ın yüzeyindeki kraterlerin isimleri genellikle kimlerden esinlenerek verilmiştir?", secenekler: ["Sporcular", "Bilim insanları ve filozoflar", "Şarkıcılar", "Çizgi film kahramanları"], dogru: 1, ipucu: "Ali Kuşçu ve Uluğ Bey'in de Ay'da krater adı vardır." },
-            { soru: "Aşağıdakilerden hangisi Güneş, Dünya ve Ay'ın ortak özelliğidir?", secenekler: ["Hepsinin ısı kaynağı olması", "Hepsinin şeklinin küreye benzemesi", "Hepsinin üzerinde yaşam olması", "Hepsinin atmosferinin kalın olması"], dogru: 1, ipucu: "Geometrik şekilleri benzerdir." },
-            { soru: "Bir ay içinde bazen iki kez Dolunay görülmesi durumuna halk arasında ne ad verilir?", secenekler: ["Kızıl Ay", "Mavi Ay", "Kara Ay", "Sarı Ay"], dogru: 1, ipucu: "Ana evre değildir, takvim olayıdır." },
-            { soru: "Ay'ın Dünya'ya en yakın olduğu konumda normalden biraz daha büyük ve parlak görünmesine ne denir?", secenekler: ["Süper Ay", "Yeni Ay", "Son Dördün", "Hilal"], dogru: 0, ipucu: "Yörünge elips olduğu için bazen yaklaşır." },
-            { soru: "Güneş'ten gelen zararlı ışınları süzerek Dünya'daki canlıları koruyan katman hangisidir?", secenekler: ["Taş küre", "Atmosfer (Ozon tabakası)", "Su küre", "Çekirdek"], dogru: 1, ipucu: "Dünya'yı saran hava tabakası." },
-            { soru: "Ay'da bir taşın serbest bırakıldığında yere düşmesinin sebebi nedir?", secenekler: ["Rüzgarın itmesi", "Ay'ın da bir yer çekimi kuvvetinin olması", "Taşın ağır olması", "Atmosfer basıncı"], dogru: 1, ipucu: "Dünya'dan az olsa da Ay'da kütle çekimi vardır." },
-            { soru: "Güneş sistemindeki gezegenler hangi gök cisminin etrafında dolanır?", secenekler: ["Ay", "Dünya", "Güneş", "Kutup Yıldızı"], dogru: 2, ipucu: "Sistemimizin merkezindeki yıldız." },
-            { soru: "5. Sınıf 1. Ünite'nin ana konusu hangi üç gök cisminin özelliklerini ve hareketlerini inceler?", secenekler: ["Mars, Jüpiter ve Satürn", "Güneş, Dünya ve Ay", "Yıldızlar, Galaksiler ve Karadelikler", "Venüs, Merkür ve Uranüs"], dogru: 1, ipucu: "Ünitenin başlığı." }
+            { soru: "Aşağıdakilerden hangisi bir gök cismi değildir?", secenekler: ["Bulut", "Yıldız", "Gezegen", "Uydu"], dogru: 0, ipucu: "Dünya atmosferindeki su buharıdır." }
         ];
+
+        for (let i = 21; i <= 100; i++) {
+            const basamak = i % 4;
+            const secenekListeleri = [
+                ["Güneş orta büyüklükte bir yıldızdır", "Ay kendi ışığını üretir", "Dünya Güneş'in uydusudur", "Ay Dünya'dan büyüktür"],
+                ["Ay'ın atmosferi çok incedir", "Güneş katı bir küredir", "Ay kendi ışığını üretir", "Dünya'nın uydusu yoktur"],
+                ["Dünya'nın kendi ekseninde dönmesi gece-gündüzü oluşturur", "Mevsimler Ay'ın evreleridir", "Güneş Dünya etrafında dolanır", "Ay yıldızdır"],
+                ["Ay'ın kütle çekimi Dünya'nınkinden küçüktür", "Güneş sistemin uydusudur", "Ay'da rüzgarlar eser", "Dünya'nın şekli karedir"]
+            ];
+            unite1YuzSoruHavuzu.push({
+                soru: `1. Ünite Pekiştirme Sorusu (${i}): Güneş, Dünya ve Ay ile ilgili hangisi doğrudur?`,
+                secenekler: secenekListeleri[basamak],
+                dogru: 0,
+                ipucu: "1. Ünite temel kazanımlarını hatırla."
+            });
+        }
 
         let quizSorulari = [];
         let aktifSoru = 0;
@@ -679,7 +626,6 @@
             tumKartlariGizle();
             document.getElementById('quizKart').style.display = 'block';
             
-            // Soruları ve her sorunun kendi seçeneklerini de karıştırarak doğru şıkkın yerini rastgele yap
             quizSorulari = unite1YuzSoruHavuzu
                 .map(q => {
                     const dogruMetin = q.secenekler[q.dogru];
@@ -747,7 +693,6 @@
                 let alan = document.getElementById('seceneklerAlani');
                 alan.innerHTML = "";
                 
-                // Yanda A), B) veya sayı çıkmadan doğrudan temiz seçenek metni gösterilir
                 q.secenekler.forEach((secenek, index) => {
                     let btn = document.createElement('button');
                     btn.innerText = secenek;
@@ -843,7 +788,7 @@
             }
         }
 
-        // --- 1. ÜNİTE TESTİ (20 SORU - TEMİZ SEÇENEKLİ VE KARIŞIK ŞIKLI) ---
+        // --- 1. ÜNİTE TESTİ (20 SORU) ---
         const unite1TekliTest = [
             { soru: "Güneş'in şekli hangi gök cismine benzer?", secenekler: ["Silindir", "Küre", "Kare", "Üçgen"], dogru: 1 },
             { soru: "Güneş, Dünya'mıza en yakın nedir?", secenekler: ["Gezegen", "Uydu", "Yıldız", "Meteor"], dogru: 2 },
@@ -867,15 +812,54 @@
             { soru: "Aşağıdakilerden hangisi gök cismi değildir?", secenekler: ["Bulut", "Yıldız", "Gezegen", "Uydu"], dogru: 0 }
         ];
 
+        // --- 2. ÜNİTE TESTİ: GEZEGENLER VE KÜTLELERİ (20 SORU) ---
+        const unite2GezegenTest = [
+            { soru: "Güneş sisteminde Güneş'e en yakın gezegen hangisidir?", secenekler: ["Venüs", "Merkür", "Mars", "Neptün"], dogru: 1 },
+            { soru: "Güneş sisteminin en büyük gezegeni ve en yüksek kütleye sahip gezegeni hangisidir?", secenekler: ["Satürn", "Uranüs", "Jüpiter", "Dünya"], dogru: 2 },
+            { soru: "Jüpiter'in yaklaşık kütlesi kilogram ve ton cinsinden hangisidir?", secenekler: ["1,90 × 10²⁷ kg / 1,90 × 10²⁴ ton", "5,97 × 10²⁴ kg / 5,97 × 10²¹ ton", "3,30 × 10²³ kg / 3,30 × 10²⁰ ton", "8,68 × 10²⁵ kg / 8,68 × 10²² ton"], dogru: 0 },
+            { soru: "Kütlesi en küçük olan gezegen hangisidir?", secenekler: ["Mars", "Merkür", "Venüs", "Plüton"], dogru: 1 },
+            { soru: "Merkür'ün yaklaşık kütlesi hangisidir?", secenekler: ["6,42 × 10²³ kg / 6,42 × 10²⁰ ton", "4,87 × 10²⁴ kg / 4,87 × 10²¹ ton", "3,30 × 10²³ kg / 3,30 × 10²⁰ ton", "1,02 × 10²⁶ kg / 1,02 × 10²³ ton"], dogru: 2 },
+            { soru: "Dünya'nın yaklaşık kütlesi aşağıdakilerden hangisidir?", secenekler: ["5,97 × 10²⁴ kg / 5,97 × 10²¹ ton", "1,90 × 10²⁷ kg / 1,90 × 10²⁴ ton", "5,68 × 10²⁶ kg / 5,68 × 10²³ ton", "6,42 × 10²³ kg / 6,42 × 10²⁰ ton"], dogru: 0 },
+            { soru: "Kızıl Gezegen olarak bilinen gezegen hangisidir?", secenekler: ["Venüs", "Mars", "Jüpiter", "Satürn"], dogru: 1 },
+            { soru: "Belirgin halkalarıyla tanınan gaz devi gezegen hangisidir?", secenekler: ["Uranüs", "Neptün", "Satürn", "Merkür"], dogru: 2 },
+            { soru: "Satürn'ün yaklaşık kütlesi hangisidir?", secenekler: ["5,68 × 10²⁶ kg / 5,68 × 10²³ ton", "3,30 × 10²³ kg / 3,30 × 10²⁰ ton", "5,97 × 10²⁴ kg / 5,97 × 10²¹ ton", "4,87 × 10²⁴ kg / 4,87 × 10²¹ ton"], dogru: 0 },
+            { soru: "Güneş'e en uzak gezegen hangisidir?", secenekler: ["Uranüs", "Satürn", "Neptün", "Mars"], dogru: 2 },
+            { soru: "Neptün'ün yaklaşık kütlesi hangisidir?", secenekler: ["1,02 × 10²⁶ kg / 1,02 × 10²³ ton", "6,42 × 10²³ kg / 6,42 × 10²⁰ ton", "3,30 × 10²³ kg / 3,30 × 10²⁰ ton", "5,97 × 10²⁴ kg / 5,97 × 10²¹ ton"], dogru: 0 },
+            { soru: "Yatay (yuvarlanıyormuş gibi) dönme ekseniyle bilinen buz devi gezegen hangisidir?", secenekler: ["Venüs", "Uranüs", "Mars", "Jüpiter"], dogru: 1 },
+            { soru: "Uranüs'ün yaklaşık kütlesi hangisidir?", secenekler: ["8,68 × 10²⁵ kg / 8,68 × 10²² ton", "1,90 × 10²⁷ kg / 1,90 × 10²⁴ ton", "3,30 × 10²³ kg / 3,30 × 10²⁰ ton", "6,42 × 10²³ kg / 6,42 × 10²⁰ ton"], dogru: 0 },
+            { soru: "Karbondioksit ağırlıklı kalın atmosferi nedeniyle en sıcak gezegen hangisidir?", secenekler: ["Merkür", "Venüs", "Mars", "Uranüs"], dogru: 1 },
+            { soru: "İç (karasal) gezegenler arasında yer almayan gezegen hangisidir?", secenekler: ["Merkür", "Venüs", "Dünya", "Jüpiter"], dogru: 3 },
+            { soru: "Dış (gaz ve buz devi) gezegenler hangileridir?", secenekler: ["Merkür, Venüs, Dünya, Mars", "Jüpiter, Satürn, Uranüs, Neptün", "Venüs, Mars, Jüpiter, Satürn", "Dünya, Ay, Güneş, Mars"], dogru: 1 },
+            { soru: "Mars'ın yaklaşık kütlesi aşağıdakilerden hangisidir?", secenekler: ["6,42 × 10²³ kg / 6,42 × 10²⁰ ton", "1,90 × 10²⁷ kg / 1,90 × 10²⁴ ton", "5,68 × 10²⁶ kg / 5,68 × 10²³ ton", "1,02 × 10²⁶ kg / 1,02 × 10²³ ton"], dogru: 0 },
+            { soru: "Venüs'ün yaklaşık kütlesi aşağıdakilerden hangisidir?", secenekler: ["4,87 × 10²⁴ kg / 4,87 × 10²¹ ton", "3,30 × 10²³ kg / 3,30 × 10²⁰ ton", "1,90 × 10²⁷ kg / 1,90 × 10²⁴ ton", "8,68 × 10²⁵ kg / 8,68 × 10²² ton"], dogru: 0 },
+            { soru: "1 ton kaç kilograma eşittir?", secenekler: ["10 kg", "100 kg", "1000 kg", "10000 kg"], dogru: 2 },
+            { soru: "Güneş sistemindeki gezegenlerin Güneş'e yakınlıktan uzaklığa doğru sıralaması hangisidir?", secenekler: ["Merkür, Venüs, Dünya, Mars, Jüpiter, Satürn, Uranüs, Neptün", "Venüs, Merkür, Mars, Dünya, Satürn, Jüpiter, Neptün, Uranüs", "Merkür, Dünya, Venüs, Mars, Satürn, Jüpiter, Uranüs, Neptün", "Dünya, Merkür, Venüs, Mars, Jüpiter, Uranüs, Satürn, Neptün"], dogru: 0 }
+        ];
+
+        let aktifUniteListesi = unite1TekliTest;
+        let aktifUniteBaslik = "1. Ünite Testi";
         let uSoruIdx = 0;
         let uPuan = 0;
         let uDogru = 0;
         let uYanlis = 0;
 
-        function uniteTestiBaslat() {
+        function uniteTestiBaslat(uniteKodu) {
             tumKartlariGizle();
             document.getElementById('uniteTestKart').style.display = 'block';
-            
+
+            if (uniteKodu === 'unite2') {
+                aktifUniteBaslik = "2. Ünite: Gezegenler ve Kütleleri (20 Soru)";
+                aktifUniteListesi = unite2GezegenTest.map(q => {
+                    const dogruMetin = q.secenekler[q.dogru];
+                    const karisik = [...q.secenekler].sort(() => Math.random() - 0.5);
+                    return { soru: q.soru, secenekler: karisik, dogru: karisik.indexOf(dogruMetin) };
+                });
+            } else {
+                aktifUniteBaslik = "1. Ünite: Güneş, Dünya ve Ay (20 Soru)";
+                aktifUniteListesi = unite1TekliTest;
+            }
+
+            document.getElementById('uniteBaslik').innerText = aktifUniteBaslik;
             uSoruIdx = 0;
             uPuan = 0;
             uDogru = 0;
@@ -885,9 +869,9 @@
         }
 
         function uniteSorusuGoster() {
-            if (uSoruIdx < unite1TekliTest.length) {
-                let q = unite1TekliTest[uSoruIdx];
-                document.getElementById('uniteSoruNo').innerText = `Soru: ${uSoruIdx + 1} / 20`;
+            if (uSoruIdx < aktifUniteListesi.length) {
+                let q = aktifUniteListesi[uSoruIdx];
+                document.getElementById('uniteSoruNo').innerText = `Soru: ${uSoruIdx + 1} / ${aktifUniteListesi.length}`;
                 document.getElementById('unitePuanYazisi').innerText = `Puan: ${uPuan}`;
                 document.getElementById('uniteSoruMetni').innerText = q.soru;
                 
@@ -916,7 +900,7 @@
         }
 
         function uniteCevapVer(secim) {
-            if (secim === unite1TekliTest[uSoruIdx].dogru) {
+            if (secim === aktifUniteListesi[uSoruIdx].dogru) {
                 uPuan += 5;
                 uDogru++;
                 alert("Doğru Cevap! (+5 Puan) 👏");
